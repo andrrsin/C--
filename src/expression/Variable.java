@@ -1,0 +1,11 @@
+package expression;
+
+import program.AbstractLocatable;
+
+public class Variable extends AbstractLocatable implements Expression {
+    private String name;
+    public Variable(int line, int column, String name){
+        super(line,column);
+        this.name = name;
+    }
+}
