@@ -9,13 +9,14 @@ public class LexerTest {
 	public static void main(String... args) throws Exception {
 
 		// creates a lexer that feeds off of input CharStream
-		CharStream input = CharStreams.fromFileName("input.txt");
+		CharStream input = CharStreams.fromFileName("inputs/lab03/input.txt");
 
 		// creates a buffer of tokens pulled from the lexer
 		CmmLexer lexer = new CmmLexer(input);
 
 		// tests the lexer for the given input file
 		Token token;
+
 		int i = 0;
 		while ((token = lexer.nextToken()).getType() != CmmLexer.EOF) {
 			// We get the semantic value of the token
