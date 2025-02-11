@@ -1,8 +1,10 @@
 package program;
 
+import type.Type;
+
 public class VarDefinition extends AbstractLocatable implements Definition{
     private String name;
-
+    private Type type;
     public VarDefinition(int line, int column, String name, Type type){
         super(line,column);
         this.name = name;

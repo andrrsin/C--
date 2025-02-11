@@ -1,4 +1,6 @@
 package type;
 
-public interface Type {
+import program.ASTNode;
+
+public interface Type extends ASTNode {
 }
