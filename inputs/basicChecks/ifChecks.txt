@@ -1,0 +1,6 @@
+void main(){
+if (a)
+    if(b)
+        a = b;
+else { }
+}
