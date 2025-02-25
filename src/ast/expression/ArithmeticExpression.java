@@ -1,0 +1,15 @@
+package ast.expression;
+
+import ast.program.AbstractLocatable;
+
+public class ArithmeticExpression extends AbstractLocatable implements Expression {
+    private String operator;
+    private Expression left;
+    private Expression right;
+    public ArithmeticExpression(int line, int column, String operator, Expression left, Expression right){
+        super(line,column);
+        this.operator = operator;
+        this.left = left;
+        this.right=right;
+    }
+}

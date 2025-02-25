@@ -1,0 +1,10 @@
+void main(){
+int a,b;
+a=0;
+b=0;
+if (a==0)
+    if(b==0)
+        a = 1;
+else
+    b=1
+}
