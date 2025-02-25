@@ -1,18 +1,22 @@
 # C-- Lab03
  Programming Language Developed by me in the Course "Desarrollo de Lenguajes de la Programación" based on Java and C++
 ## Description
-Case sensitive lexical tokens.
-- One-line comments starting with //
-- Multiple-line comments starting with /* and ending with */
-- Identifiers starting with a letter or _ and followed by letter, digit or _
-- Integer constants without sign. Only base 10 constants are supported; neither octal nor hexadecimal numbers are allowed.
-- Real constants:
-    - With floating point (without sign). Examples: 12.3, 2., .34
-    - With mantissa and exponent. Examples: 34.12E-3, 3e3, .3E+3, 2.e23
-- Char constants:
-    - Between ' and '. Examples: 'a' '.' '~'
-    - Char constants identifying the ASCII code, e.g. '\126' (any integer constant without sign can be written between ' and ')
-    - The two special char constants '\n' and '\t'
+1. Add embedded actions to your grammar to create the
+   AST
+- **Step by step process**:
+  1. Add one embedded action to one production
+  2. Generate the code with ANTLR
+  3. Check whether CmmParser.java has any errors
+     1. If so, locate the origin of the error in Cmm.g4
+     2. Think for a solution
+     3. Modify the embedded action in Cmm.g4
+     4.  Go back to step 2
+2. Repeat the process for a new production (step 1)
+3. Visualize the AST using Instrospector (previous slide)
+4. Test the AST created is the expected one, using the
+   input.txt file from lab04, among others
 ## Objective
-Using ANTLR, create one lexer for the Cmm language described in description.txt.
-
+1. Take the existing AST implementation (lab 02)
+2. Take the language recognizer (lab 04)
+3. Adding embedded code to your ANTLR grammar, implement the language parser to create the AST
+4. Check its correctness by using Introspector
