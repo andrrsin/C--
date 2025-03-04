@@ -12,4 +12,9 @@ public class Function implements Type{
         this.type=type;
         this.varDefinitions=varDefinitions;
     }
+
+    public String toString(){
+        String aux = "Function Type";
+        return aux;
+    }
 }

@@ -10,5 +10,9 @@ public class Program implements ASTNode{
         this.definitions = new ArrayList<>(definitions);
     }
 
+    public String toString(){
+        String aux = "Program: ";
+        return aux;
+    }
 
 }

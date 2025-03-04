@@ -12,4 +12,8 @@ public class LogicalComparison extends AbstractLocatable implements Expression {
         this.left = left;
         this.right=right;
     }
+
+    public String toString(){
+        return "Logical Comparison(" + getLine() +", "+ getColumn() +"): "+ left.toString() + " " + operator + " " + right.toString();
+    }
 }

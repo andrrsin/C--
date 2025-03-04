@@ -14,4 +14,9 @@ public class VarDefinition extends AbstractLocatable implements Definition{
     public String getName() {
         return name;
     }
+
+    public String toString(){
+        String aux = "Var Definition (" + getLine() +", "+ getColumn() +")";
+        return aux;
+    }
 }

@@ -12,4 +12,8 @@ public class Cast extends AbstractLocatable implements Expression {
         this.castType=castType;
         this.expression=expression;
     }
+
+    public String toString(){
+        return  "Cast (" + getLine() +", "+ getColumn() +"): ("+ castType.toString() + ") " + expression.toString();
+    }
 }

@@ -12,4 +12,8 @@ public class ArithmeticExpression extends AbstractLocatable implements Expressio
         this.left = left;
         this.right=right;
     }
+
+    public String toString(){
+        return "Arithmetic Expression (" + getLine() +", "+ getColumn() +"): " + left.toString() + " " + operator + " " + right.toString();
+    }
 }

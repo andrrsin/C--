@@ -6,10 +6,15 @@ public class Void implements Type{
 
     }
 
-    public Void getInstance(){
+    public static Void getInstance(){
         if(instance==null){
             instance = new Void();
         }
         return instance;
+    }
+
+    public String toString(){
+        String aux = "Void Type";
+        return aux;
     }
 }

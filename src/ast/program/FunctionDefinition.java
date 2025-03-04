@@ -1,5 +1,6 @@
 package ast.program;
 
+import ast.expression.Expression;
 import ast.statement.Statement;
 import ast.type.Function;
 import ast.type.Type;
@@ -24,5 +25,10 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
         return name;
     }
 
+
+    public String toString(){
+        String aux = "Function Definition (" + getLine() +", "+ getColumn() +")";
+        return aux;
+    }
 
 }

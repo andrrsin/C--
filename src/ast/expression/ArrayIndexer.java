@@ -11,4 +11,8 @@ public class ArrayIndexer extends AbstractLocatable implements Expression {
         this.left = left;
         this.right=right;
     }
+
+    public String toString(){
+        return  "Array Indexer (" + getLine() +", "+ getColumn() +"): "+ left.toString() + "[" + right.toString()+"]";
+    }
 }

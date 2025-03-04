@@ -9,4 +9,10 @@ public class Write extends AbstractLocatable implements Statement {
         super(line,column);
         this.expression=expression;
     }
+
+    public String toString(){
+        String aux = "Write (" + getLine() +", "+ getColumn() +"): ";
+        aux+= expression.toString();
+        return aux;
+    }
 }

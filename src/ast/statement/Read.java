@@ -9,4 +9,10 @@ public class Read extends AbstractLocatable implements Statement {
         super(line,column);
         this.expression=expression;
     }
+
+    public String toString(){
+        String aux = "Read (" + getLine() +", "+ getColumn() +"): ";
+        aux+= expression.toString();
+        return aux;
+    }
 }

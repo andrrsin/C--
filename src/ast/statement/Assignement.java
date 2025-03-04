@@ -11,4 +11,10 @@ public class Assignement extends AbstractLocatable implements Statement {
         this.left=left;
         this.right=right;
     }
+
+    public String toString(){
+        String aux = "Assignment (" + getLine() +", "+ getColumn() +"): ";
+        aux+= left.toString() + right.toString();
+        return aux;
+    }
 }

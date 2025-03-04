@@ -1,10 +1,12 @@
-// Generated from C:/Users/UO282276/Documents/DLP Project/src/parser/Cmm.g4 by ANTLR 4.13.2
+// Generated from C:/Users/garab/IdeaProjects/C--/src/parser/Cmm.g4 by ANTLR 4.13.2
 package parser;
 
-import ast.*;
+
 import ast.expression.*;
 import ast.expression.literal.*;
 import ast.type.*;
+import ast.type.Void;
+import ast.type.Double;
 import ast.program.*;
 import ast.statement.*;
 

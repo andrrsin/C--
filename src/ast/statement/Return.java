@@ -9,4 +9,10 @@ public class Return extends AbstractLocatable implements Statement {
         super(line,column);
         this.expression=expression;
     }
+
+    public String toString(){
+        String aux = "Return (" + getLine() +", "+ getColumn() +"): ";
+        aux+= expression.toString();
+        return aux;
+    }
 }

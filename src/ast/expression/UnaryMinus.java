@@ -9,4 +9,8 @@ public class UnaryMinus extends AbstractLocatable implements Expression {
         super(line,column);
         this.expression=expression;
     }
+
+    public String toString(){
+        return "Unary Minus (" + getLine() +", "+ getColumn() +"): - "+ expression.toString();
+    }
 }

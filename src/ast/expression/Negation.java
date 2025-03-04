@@ -9,4 +9,8 @@ public class Negation extends AbstractLocatable implements Expression {
         super(line,column);
         this.expression=expression;
     }
+
+    public String toString(){
+        return "Negation(" + getLine() +", "+ getColumn() +"): !"+ expression.toString();
+    }
 }

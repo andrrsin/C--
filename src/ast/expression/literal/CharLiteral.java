@@ -9,4 +9,9 @@ public class CharLiteral extends AbstractLocatable implements Expression {
         super(line,column);
         this.value = value;
     }
+
+    public String toString(){
+        return  "Char Literal (" + getLine() +", "+ getColumn() +"): " + Character.toString(value);
+    }
+
 }

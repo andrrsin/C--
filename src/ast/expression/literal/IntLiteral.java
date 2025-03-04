@@ -9,4 +9,8 @@ public class IntLiteral extends AbstractLocatable implements Expression {
         super(line,column);
         this.value = value;
     }
+
+    public String toString(){
+        return "Integer Literal (" + getLine() +", "+ getColumn() +"): " + Integer.toString(value);
+    }
 }

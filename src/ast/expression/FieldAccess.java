@@ -10,4 +10,8 @@ public class FieldAccess extends AbstractLocatable implements Expression {
         this.variable=variable;
         this.expression=expression;
     }
+
+    public String toString(){
+        return "Field Access(" + getLine() +", "+ getColumn() +"): "+expression.toString()+ "." + variable;
+    }
 }

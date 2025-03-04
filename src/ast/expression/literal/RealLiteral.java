@@ -9,4 +9,8 @@ public class RealLiteral extends AbstractLocatable implements Expression {
         super(line,column);
         this.value = value;
     }
+
+    public String toString(){
+        return "Real Literal (" + getLine() +", "+ getColumn() +"):" + Double.toString(value);
+    }
 }

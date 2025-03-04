@@ -12,4 +12,8 @@ public class ArithmeticComparison extends AbstractLocatable implements Expressio
         this.left = left;
         this.right=right;
     }
+
+    public String toString(){
+        return  "Arithmetic Comparison (" + getLine() +", "+ getColumn() +"): " + left.toString() + " " + operator + " " + right.toString();
+    }
 }

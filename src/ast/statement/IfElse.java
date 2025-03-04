@@ -14,4 +14,10 @@ public class IfElse extends AbstractLocatable implements Statement {
         this.ifBody=ifBody;
         this.elseBody=elseBody;
     }
+
+    public String toString(){
+        String aux = "If Else (" + getLine() +", "+ getColumn() +"): ";
+        aux+= "Condition" + condition.toString();
+        return aux;
+    }
 }

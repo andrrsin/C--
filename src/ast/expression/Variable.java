@@ -8,4 +8,11 @@ public class Variable extends AbstractLocatable implements Expression {
         super(line,column);
         this.name = name;
     }
+
+    public String getName(){
+        return name;
+    }
+    public String toString(){
+        return "Variable (" + getLine() +", "+ getColumn() +"): "+ name;
+    }
 }

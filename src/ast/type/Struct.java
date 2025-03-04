@@ -2,11 +2,18 @@ package ast.type;
 
 import java.util.List;
 
-public class Struct {
+public class Struct implements Type{
     private List<RecordField> fields;
 
     public Struct(List<RecordField> fields){
-        //DUDA si añadir excepcion but should be syntax analyzer?
         this.fields=fields;
+    }
+
+    public String toString(){
+        String aux = "Struct: [";
+        for(RecordField rf:fields){
+            aux+= rf.toString();
+        }
+        return aux+"]";
     }
 }

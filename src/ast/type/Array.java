@@ -7,4 +7,10 @@ public class Array implements Type{
         this.size=size;
         this.type=type;
     }
+
+    public String toString(){
+        String aux = "Array: ";
+        aux+= type.toString() + "[" + size + "]";
+        return aux;
+    }
 }

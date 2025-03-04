@@ -13,4 +13,10 @@ public class While extends AbstractLocatable implements Statement {
         this.expression=expression;
         this.statements=statements;
     }
+
+    public String toString(){
+        String aux = "While (" + getLine() +", "+ getColumn() +"): ";
+        aux+= "Condition " + expression.toString();
+        return aux;
+    }
 }
