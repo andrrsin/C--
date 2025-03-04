@@ -1,9 +1,11 @@
+import ast.program.Program;
 import introspector.model.IntrospectorModel;
 import introspector.view.IntrospectorView;
-import parser.*;
-
-import org.antlr.v4.runtime.*;
-import ast.program.Program;
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import parser.CmmLexer;
+import parser.CmmParser;
 
 public class Main {
 	
