@@ -8,6 +8,10 @@ public class RecordField implements Type{
         this.type=type;
     }
 
+    public String getName(){
+        return name;
+    }
+
     public String toString(){
         String aux = "RecordField: ";
         aux+= type.toString() + " = " +name.toString();
