@@ -1,9 +1,13 @@
 package ast.type;
 
-public class RecordField implements Type{
+import ast.program.AbstractLocatable;
+import ast.program.Locatable;
+
+public class RecordField extends AbstractLocatable implements Type, Locatable {
     private Type type;
     private String name;
-    public RecordField(Type type, String name){
+    public RecordField(int line, int column,Type type, String name){
+        super(line,column);
         this.name=name;
         this.type=type;
     }

@@ -46,7 +46,8 @@ type returns [Type ast]
       'int'                                                                             {$ast = new Int();}
     | 'double'                                                                          {$ast = new Double();}
     | 'char'                                                                            {$ast = new Char();}
-    | 'struct' '{' (type ID {$rf.add(new RecordField($type.ast,$ID.text));} (',' i2=ID {$rf.add(new RecordField($type.ast,$i2.text));})*';'  )+ '}'
+    | 'struct' '{' (type ID {$rf.add(new RecordField($ID.getLine(),$ID.getCharPositionInLine()+1,$type.ast,$ID.text));}
+       (',' i2=ID {$rf.add(new RecordField($ID.getLine(),$ID.getCharPositionInLine()+1,$type.ast,$i2.text));})*';'  )+ '}'
                                                                                         {$ast = new Struct($rf);} //Not able to do int a,b; FIXED
 
     | t1=type '[' ic=INT_CONSTANT ']'                                                   {$ast = new Array($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}

@@ -1,12 +1,13 @@
-import ast.errorhandler.ErrorHandler;
+import ast.program.Program;
 import introspector.model.IntrospectorModel;
 import introspector.view.IntrospectorView;
-import parser.*;
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import parser.CmmLexer;
+import parser.CmmParser;
 
-import org.antlr.v4.runtime.*;
-import ast.program.Program;
-
-public class ErrorMain {
+public class NoErrorMain {
 	
 	public static void main(String... args) throws Exception {
 		   if (args.length<1) {
@@ -22,15 +23,8 @@ public class ErrorMain {
 		CommonTokenStream tokens = new CommonTokenStream(lexer); 
 		CmmParser parser = new CmmParser(tokens);
 		Program ast = parser.program().ast;
-		if (ErrorHandler.getInstance().anyErrors())
-			ErrorHandler.getInstance().showErrors(System.err);
-		else {
-			// * The AST is shown if no errors exist
-			IntrospectorModel model=new IntrospectorModel(
-					"Program", ast);
-			new IntrospectorView("Introspector", model);
-		}
-
+		IntrospectorModel model=new IntrospectorModel("Program", ast);
+		new IntrospectorView("Introspector", model);
 	}
 	
 

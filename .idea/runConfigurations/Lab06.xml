@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Lab06" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="ErrorMain" />
+    <option name="MAIN_CLASS_NAME" value="Main" />
     <module name="DLP Project" />
     <option name="PROGRAM_PARAMETERS" value="inputs/lab06/input.txt" />
     <option name="VM_PARAMETERS" value="-ea" />
