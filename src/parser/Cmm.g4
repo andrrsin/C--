@@ -51,6 +51,7 @@ type returns [Type ast]
                                                                                         {$ast = new Struct($rf);} //Not able to do int a,b; FIXED
 
     | t1=type '[' ic=INT_CONSTANT ']'                                                   {$ast = new Array($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}
+    | t1=type '[' ic=INT_CONSTANT ']'                                                   {$ast = new Array($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}
     ;
 expression returns [Expression ast]:
             '(' e1=expression ')'                               {$ast = $e1.ast;}
@@ -60,7 +61,8 @@ expression returns [Expression ast]:
           | op='(' type ')' e1=expression                       {$ast = new Cast($op.getLine(),$op.getCharPositionInLine()+1,$type.ast,$e1.ast);}
           | op='-' e1=expression                                {$ast = new UnaryMinus($op.getLine(),$op.getCharPositionInLine()+1, $e1.ast);}
           | op='!' e1=expression                                {$ast = new Negation($op.getLine(),$op.getCharPositionInLine()+1, $e1.ast);}
-          | e1=expression op=('*'|'/'|'%') e2=expression        {$ast = new ArithmeticExpression($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
+          | e1=expression op=('*'|'/') e2=expression            {$ast = new ArithmeticExpression($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
+          | e1=expression op='%' e2=expression                  {$ast = new Modulus($e1.ast.getLine(),$e1.ast.getColumn(), $e1.ast, $e2.ast);}
           | e1=expression op=('+'|'-') e2=expression            {$ast = new ArithmeticExpression($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
           | e1=expression op=('>'|'>='|'<'|'<='|'!='|'==') e2=expression
                                                                 {$ast = new ArithmeticComparison($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
