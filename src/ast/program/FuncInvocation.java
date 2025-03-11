@@ -1,14 +1,16 @@
 package ast.program;
 
+import ast.expression.AbstractExpression;
 import ast.expression.Expression;
 import ast.expression.Variable;
 import ast.statement.Statement;
+import semantic.Visitor;
 
 import java.util.List;
 
-public class FuncInvocation extends AbstractLocatable implements Expression, Statement {
+public class FuncInvocation extends AbstractExpression implements Expression, Statement {
     private Variable variable;
-    private List<Expression> invocations;
+    public List<Expression> invocations;
 
     public FuncInvocation(int line,int column, Variable variable, List<Expression> invocations){
         super(line,column);
@@ -21,5 +23,10 @@ public class FuncInvocation extends AbstractLocatable implements Expression, Sta
         for(Expression exp:invocations)
             aux+=exp.toString() + " ";
         return aux;
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
+        return v.visit(this,param);
     }
 }

@@ -22,7 +22,7 @@ definition returns [List<Definition> ast = new ArrayList<>()]
                    List<Statement> stmnts = new ArrayList<>()]:
             varDefinition {$ast.addAll($varDefinition.ast);}
           | rt=returnType ID '(' p=parameters ')' '{' (vd=varDefinition {$vdfs.addAll($vd.ast);})* (st=statement {$stmnts.addAll($st.ast);})* '}' //TODO
-                          {$ast.add(new FunctionDefinition($ID.getLine(),$ID.getCharPositionInLine()+1,$ID.text,$vdfs,$stmnts, new Function($rt.ast,new ArrayList<VarDefinition>($p.ast))));}
+                {$ast.add(new FunctionDefinition($ID.getLine(),$ID.getCharPositionInLine()+1,$ID.text,$vdfs,$stmnts, new Function($rt.ast,new ArrayList<VarDefinition>($p.ast))));}
           ;
 
 returnType returns [Type ast]:
@@ -43,15 +43,14 @@ varDefinition returns [List<VarDefinition> ast = new ArrayList<>()]:
 
 type returns [Type ast]
      locals [List<RecordField> rf = new ArrayList<>()]:
-      'int'                                                                             {$ast = new Int();}
-    | 'double'                                                                          {$ast = new Double();}
-    | 'char'                                                                            {$ast = new Char();}
+      'int'                                {$ast = new Int();}
+    | 'double'                             {$ast = new Double();}
+    | 'char'                               {$ast = new Char();}
     | 'struct' '{' (type ID {$rf.add(new RecordField($ID.getLine(),$ID.getCharPositionInLine()+1,$type.ast,$ID.text));}
        (',' i2=ID {$rf.add(new RecordField($ID.getLine(),$ID.getCharPositionInLine()+1,$type.ast,$i2.text));})*';'  )+ '}'
                                                                                         {$ast = new Struct($rf);} //Not able to do int a,b; FIXED
 
-    | t1=type '[' ic=INT_CONSTANT ']'                                                   {$ast = new Array($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}
-    | t1=type '[' ic=INT_CONSTANT ']'                                                   {$ast = new Array($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}
+    | t1=type '[' ic=INT_CONSTANT ']'      {$ast = Array.create($t1.ast,LexerHelper.lexemeToInt($ic.getText()));}
     ;
 expression returns [Expression ast]:
             '(' e1=expression ')'                               {$ast = $e1.ast;}
@@ -61,9 +60,8 @@ expression returns [Expression ast]:
           | op='(' type ')' e1=expression                       {$ast = new Cast($op.getLine(),$op.getCharPositionInLine()+1,$type.ast,$e1.ast);}
           | op='-' e1=expression                                {$ast = new UnaryMinus($op.getLine(),$op.getCharPositionInLine()+1, $e1.ast);}
           | op='!' e1=expression                                {$ast = new Negation($op.getLine(),$op.getCharPositionInLine()+1, $e1.ast);}
-          | e1=expression op=('*'|'/') e2=expression            {$ast = new ArithmeticExpression($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
-          | e1=expression op='%' e2=expression                  {$ast = new Modulus($e1.ast.getLine(),$e1.ast.getColumn(), $e1.ast, $e2.ast);}
-          | e1=expression op=('+'|'-') e2=expression            {$ast = new ArithmeticExpression($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
+          | e1=expression op=('*'|'/'|'%') e2=expression        {$ast = ArithmeticExpression.create($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
+          | e1=expression op=('+'|'-') e2=expression            {$ast = ArithmeticExpression.create($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
           | e1=expression op=('>'|'>='|'<'|'<='|'!='|'==') e2=expression
                                                                 {$ast = new ArithmeticComparison($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}
           | e1=expression op=('&&'| '||') e2=expression         {$ast = new LogicalComparison($e1.ast.getLine(),$e1.ast.getColumn(), $op.text, $e1.ast, $e2.ast);}

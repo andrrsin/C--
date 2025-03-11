@@ -1,11 +1,12 @@
 package ast.expression;
 
 import ast.program.AbstractLocatable;
+import semantic.Visitor;
 
-public class ArrayIndexer extends AbstractLocatable implements Expression {
+public class ArrayIndexer extends AbstractExpression implements Expression {
 
-    private Expression left;
-    private Expression right;
+    public Expression left;
+    public Expression right;
     public ArrayIndexer(int line, int column, Expression left, Expression right){
         super(line,column);
         this.left = left;
@@ -14,5 +15,10 @@ public class ArrayIndexer extends AbstractLocatable implements Expression {
 
     public String toString(){
         return  "Array Indexer (" + getLine() +", "+ getColumn() +"): "+ left.toString() + "[" + right.toString()+"]";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
+        return v.visit(this,param);
     }
 }

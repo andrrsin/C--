@@ -1,18 +1,20 @@
 package ast.type;
 
 import ast.errorhandler.ErrorHandler;
+import semantic.Visitor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Struct implements Type{
-    private List<RecordField> fields;
+    public List<RecordField> fields;
 
     public Struct(List<RecordField> fields){
         ArrayList<String> ids = new ArrayList<>();
         for(RecordField field:fields){
             if(ids.contains(field.getName()))
-                ErrorHandler.getInstance().addError(new ErrorType(field.getLine(),field.getColumn(),"Duplicated ID \""+field.getName()+"\" in Struct"));
+                new ErrorType(field.getLine(),field.getColumn(),"Duplicated ID \""+field.getName()+"\" in Struct");
+
             ids.add(field.getName());
         }
         this.fields=new ArrayList<>(fields);
@@ -24,5 +26,10 @@ public class Struct implements Type{
             aux+= rf.toString();
         }
         return aux+"]";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
+        return v.visit(this,param);
     }
 }

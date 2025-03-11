@@ -620,7 +620,7 @@ public class CmmParser extends Parser {
 					((TypeContext)_localctx).ic = match(INT_CONSTANT);
 					setState(131);
 					match(T__12);
-					((TypeContext)_localctx).ast =  new Array(((TypeContext)_localctx).t1.ast,LexerHelper.lexemeToInt(((TypeContext)_localctx).ic.getText()));
+					((TypeContext)_localctx).ast =  Array.create(((TypeContext)_localctx).t1.ast,LexerHelper.lexemeToInt(((TypeContext)_localctx).ic.getText()));
 					}
 					} 
 				}
@@ -804,7 +804,7 @@ public class CmmParser extends Parser {
 						}
 						setState(173);
 						((ExpressionContext)_localctx).e2 = expression(9);
-						((ExpressionContext)_localctx).ast =  new ArithmeticExpression(((ExpressionContext)_localctx).e1.ast.getLine(),((ExpressionContext)_localctx).e1.ast.getColumn(), (((ExpressionContext)_localctx).op!=null?((ExpressionContext)_localctx).op.getText():null), ((ExpressionContext)_localctx).e1.ast, ((ExpressionContext)_localctx).e2.ast);
+						((ExpressionContext)_localctx).ast =  ArithmeticExpression.create(((ExpressionContext)_localctx).e1.ast.getLine(),((ExpressionContext)_localctx).e1.ast.getColumn(), (((ExpressionContext)_localctx).op!=null?((ExpressionContext)_localctx).op.getText():null), ((ExpressionContext)_localctx).e1.ast, ((ExpressionContext)_localctx).e2.ast);
 						}
 						break;
 					case 2:
@@ -827,7 +827,7 @@ public class CmmParser extends Parser {
 						}
 						setState(178);
 						((ExpressionContext)_localctx).e2 = expression(8);
-						((ExpressionContext)_localctx).ast =  new ArithmeticExpression(((ExpressionContext)_localctx).e1.ast.getLine(),((ExpressionContext)_localctx).e1.ast.getColumn(), (((ExpressionContext)_localctx).op!=null?((ExpressionContext)_localctx).op.getText():null), ((ExpressionContext)_localctx).e1.ast, ((ExpressionContext)_localctx).e2.ast);
+						((ExpressionContext)_localctx).ast =  ArithmeticExpression.create(((ExpressionContext)_localctx).e1.ast.getLine(),((ExpressionContext)_localctx).e1.ast.getColumn(), (((ExpressionContext)_localctx).op!=null?((ExpressionContext)_localctx).op.getText():null), ((ExpressionContext)_localctx).e1.ast, ((ExpressionContext)_localctx).e2.ast);
 						}
 						break;
 					case 3:

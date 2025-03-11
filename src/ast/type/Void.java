@@ -1,5 +1,7 @@
 package ast.type;
 
+import semantic.Visitor;
+
 public class Void implements Type{
     private static Void instance;
     private Void(){
@@ -16,5 +18,10 @@ public class Void implements Type{
     public String toString(){
         String aux = "Void Type";
         return aux;
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
+        return v.visit(this,param);
     }
 }

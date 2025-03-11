@@ -1,4 +1,6 @@
 package ast.statement;
 
-public interface Statement {
+import ast.program.Locatable;
+
+public interface Statement extends Locatable {
 }
