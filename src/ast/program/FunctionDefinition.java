@@ -14,6 +14,9 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
     private String name;
     public Type type;
     public List<Statement> statements;
+    //annotated AST
+    private int scope;
+
     public FunctionDefinition(int line, int column, String name, List<VarDefinition> varDefinitions, List<Statement> statements, Function type){
         super(line,column);
         this.name = name;
@@ -35,6 +38,16 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
         return v.visit(this,param);
+    }
+
+    @Override
+    public void setScope(int scope) {
+        this.scope=scope;
+    }
+
+    @Override
+    public int getScope() {
+        return scope;
     }
 
 }

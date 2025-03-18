@@ -5,6 +5,7 @@ import parser.*;
 
 import org.antlr.v4.runtime.*;
 import ast.program.Program;
+import semantic.IdentificationVisitor;
 import semantic.TypeCheckingVisitor;
 import semantic.Visitor;
 
@@ -25,6 +26,8 @@ public class Main {
 		CmmParser parser = new CmmParser(tokens);
 		Program ast = parser.program().ast;
 		TypeCheckingVisitor typeCheckvisitor = new TypeCheckingVisitor();
+		IdentificationVisitor identificationVisitor = new IdentificationVisitor();
+		identificationVisitor.visit(ast,null);
 		typeCheckvisitor.visit(ast,null);
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);

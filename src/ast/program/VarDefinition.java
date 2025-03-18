@@ -6,6 +6,9 @@ import semantic.Visitor;
 public class VarDefinition extends AbstractLocatable implements Definition{
     private String name;
     public Type type;
+    //annotated AST
+    private int scope;
+
     public VarDefinition(int line, int column, String name, Type type){
         super(line,column);
         this.name = name;
@@ -14,6 +17,16 @@ public class VarDefinition extends AbstractLocatable implements Definition{
     @Override
     public String getName() {
         return name;
+    }
+
+    @Override
+    public void setScope(int scope) {
+        this.scope=scope;
+    }
+
+    @Override
+    public int getScope() {
+        return scope;
     }
 
     public String toString(){

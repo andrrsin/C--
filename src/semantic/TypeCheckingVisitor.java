@@ -10,7 +10,7 @@ import ast.type.*;
 import ast.type.Double;
 import ast.type.Void;
 
-public class TypeCheckingVisitor implements Visitor<Void,Void>{
+public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
 
     //-----------------Expression---------------
     @Override
@@ -119,6 +119,8 @@ public class TypeCheckingVisitor implements Visitor<Void,Void>{
 
     @Override
     public Void visit(FuncInvocation expression, Void param) {
+        expression.getVariable().accept(this,param);
+
         for(Expression e2:expression.invocations)
             e2.accept(this,param);
 
@@ -126,33 +128,7 @@ public class TypeCheckingVisitor implements Visitor<Void,Void>{
         return null;
     }
 
-    //-----------Program---------------
-    @Override
-    public Void visit(FunctionDefinition program, Void param) {
-        program.type.accept(this,param);
 
-        for(VarDefinition def:program.varDefinitions)
-            def.accept(this,param);
-
-        for(Statement stmt:program.statements)
-            stmt.accept(this,param);
-
-        return null;
-    }
-
-    @Override
-    public Void visit(Program program, Void param) {
-        for(Definition def:program.definitions)
-            def.accept(this,param);
-        return null;
-    }
-
-    @Override
-    public Void visit(VarDefinition program, Void param) {
-        program.type.accept(this,param);
-
-        return null;
-    }
 
     //---------------Statements------------
     @Override
@@ -166,17 +142,7 @@ public class TypeCheckingVisitor implements Visitor<Void,Void>{
         return null;
     }
 
-    @Override
-    public Void visit(IfElse statement, Void param) {
-        statement.condition.accept(this,param);
 
-        for(Statement stmt:statement.ifBody)
-            stmt.accept(this,param);
-
-        for(Statement stmt:statement.elseBody)
-            stmt.accept(this,param);
-        return null;
-    }
 
     @Override
     public Void visit(Read statement, Void param) {
@@ -187,82 +153,5 @@ public class TypeCheckingVisitor implements Visitor<Void,Void>{
         return null;
     }
 
-    @Override
-    public Void visit(Return statement, Void param) {
-        statement.expression.accept(this,param);
-        return null;
-    }
 
-    @Override
-    public Void visit(While statement, Void param) {
-        statement.expression.accept(this,param);
-
-        for(Statement stmt:statement.statements)
-            stmt.accept(this,param);
-        return null;
-    }
-
-    @Override
-    public Void visit(Write statement, Void param) {
-        statement.expression.accept(this,param);
-
-        return null;
-    }
-
-    //---------------Type------------------
-    @Override
-    public Void visit(Array type, Void param) {
-        type.type.accept(this,param);
-        return null;
-    }
-
-    @Override
-    public Void visit(Char type, Void param) {
-        return null;
-    }
-
-    @Override
-    public Void visit(Double type, Void param) {
-        return null;
-    }
-
-    @Override
-    public Void visit(ErrorType type, Void param) {
-        return null;
-    }
-
-    @Override
-    public Void visit(Function type, Void param) {
-        type.type.accept(this,param);
-
-        for(VarDefinition vd:type.varDefinitions)
-            vd.accept(this,param);
-
-        return null;
-    }
-
-    @Override
-    public Void visit(Int type, Void param) {
-        return null;
-    }
-
-    @Override
-    public Void visit(RecordField type, Void param) {
-        type.type.accept(this,param);
-
-        return null;
-    }
-
-    @Override
-    public Void visit(Struct type, Void param) {
-        for(RecordField rf:type.fields)
-            rf.accept(this,param);
-
-        return null;
-    }
-
-    @Override
-    public Void visit(Void type, Void param) {
-        return null;
-    }
 }

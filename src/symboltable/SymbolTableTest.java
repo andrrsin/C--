@@ -1,6 +1,6 @@
 package symboltable;
 
-import ast.VarDefinition;
+import ast.program.VarDefinition;
 
 public class SymbolTableTest {
 		
@@ -17,6 +17,7 @@ public class SymbolTableTest {
 		assert !st.insert(definition2);
 		st.reset();
 		assert !st.insert(definition);
+
 	}
 	
 	public void testFind() {
