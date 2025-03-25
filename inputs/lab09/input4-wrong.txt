@@ -1,22 +1,21 @@
-
 int i;
 
 int f(int a) {
-  double a;       // * Error 1
-  return 34.5;  // * Error 2
+  double a;       // * Error 1 (Duplicated name)
+  return 34.5;  // * Error 2 (return type must be equal)
 }
 
-void g(int b, double b) { // * Error 3
-  return 3; // * Error 4
+void g(int b, double b) { // * Error 3 (Duplicated declaration)
+  return 3; // * Error 4 (Return type must be equal)
 }
 
-void g() {	// * Error 5
+void g() {	// * Error 5 (Duplicated Id)
 }
 
 void main() {
-  f();         // * Error 6
-  f(3.2);      // * Error 7
-  g(3.2, 3);   // * Error 8
-  i=g(1, 2.3); // * Error 9
+  f();         // * Error 6 (Missing parameters)
+  f(3.2);      // * Error 7 (type different parameters)
+  g(3.2, 3);   // * Error 8 (type differen parameters)
+  i=g(1, 2.3); // * Error 9 (void cannot be assigned to int)
 }
 

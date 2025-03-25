@@ -12,6 +12,51 @@ import ast.type.Void;
 
 public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
 
+    /* --------------ATTRIBUTE GRAMMAR--------------
+     * P:
+     * (01) Arithmetic: expression1 -> expression2 expression3
+     * (02) ArrayIndexer: expression1 -> expression2 expression3
+     * (03) FuncInvocation: expression1 -> expression2 expression3*
+     * (04) Modulus: expression1 -> expression2 expression3
+     * (05) LogicalComparison: expression1 -> expression2 expression3
+     * (06) ArithmeticComparison: expression1 -> expression2 expression3
+     * (07) UnaryMinus: expression1 -> expression2
+     * (08) Cast: expression1 -> type expression2
+     * (09) FieldAccess: expression1 -> expression2 expression3
+     *
+     * (10) Assignment: statement -> expression1 expression2
+     * (11) Read: statement -> expression
+     * (12) Write: statement -> expression
+     * (13) While: statement1 -> expression statement2
+     * (14) IfElse: statement1 -> expression statement2* statement3*
+     * (15) FuncInvocation: statement -> expression1 expression2*
+     * (16) Return: statement -> expression
+     * (17) FuncDefinition: definition -> type ID definition* statement*
+     *
+     * R:
+     * (01) expression1.type = expression2.type.arithmetic(expression3.type)
+     * (02) expression1.type = expression2.type.squareBrackets(expression3.type)
+     * (03) expression1.type = expression2.type.parenthesis(expression3*.stream().map(exp->exp.type).toList())
+     * (04) expression1.type = expression2.type.modulus(expression3.type)
+     * (05) expression1.type = expression2.type.logicalComparison(expression3.type)
+     * (06) expression1.type = expression2.type.comparison(expression3.type)
+     * (07) expression1.type = expression2.type.unaryMinus()
+     * (08) expression1.type = type.cast(expression2.type)
+     * (09) expression1.type = expression2.type.fieldAccess(expression3.type)
+     *
+     * (10) expression1.type.mustBeAssignable(expression2.type)
+     * (11) expression.type.mustBeReadable()
+     * (12) expression.type.mustBeWritable()
+     * (13) expression.type.mustBeCondition()
+     *      statement2*.stream().forEach(st -> st.returnType=type)
+     * (14) expression.type.mustBeCondition()
+     *      statement2*.stream().forEach(st -> st.returnType=type)
+     *      statement3*.stream().forEach(st -> st.returnType=type)
+     * (15) expression1.type.parenthesis(expression2*.stream().map(exp->exp.type).toList())
+     * (16) expression.type.return(statement.returnType)
+     * (17) statement*.stream().forEach(st -> st.returnType=type)
+     */
+
     //-----------------Expression---------------
     @Override
     public Void visit(CharLiteral expression, Void param) {

@@ -3,7 +3,7 @@ int[10] v;
 
 void main() {
   int i;
-  i[0]=0;      // * Error 1
-  v[3]=3.4;    // * Error 2
-  v[1][2]='a'; // * Error 3
+  i[0]=0;      // * Error 1 (Square brackets can only be applied to array)
+  v[3]=3.4;    // * Error 2 (Types are not equal)
+  v[1][2]='a'; // * Error 3 (Same as err1)
 }
