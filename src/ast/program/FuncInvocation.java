@@ -4,6 +4,7 @@ import ast.expression.AbstractExpression;
 import ast.expression.Expression;
 import ast.expression.Variable;
 import ast.statement.Statement;
+import ast.type.Type;
 import semantic.Visitor;
 
 import java.util.List;
@@ -34,5 +35,18 @@ public class FuncInvocation extends AbstractExpression implements Expression, St
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
         return v.visit(this,param);
+    }
+
+
+    public Type returnType;
+
+    @Override
+    public Type getReturnType() {
+        return returnType;
+    }
+
+    @Override
+    public void setReturnType(Type returnType) {
+        this.returnType = returnType;
     }
 }

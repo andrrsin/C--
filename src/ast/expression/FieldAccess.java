@@ -5,15 +5,19 @@ import semantic.Visitor;
 
 public class FieldAccess extends AbstractExpression implements Expression {
     public Expression expression;
-    private String variable;
+    private String name;
     public FieldAccess(int line, int column, Expression expression,String variable){
         super(line,column);
-        this.variable=variable;
+        this.name=variable;
         this.expression=expression;
     }
 
     public String toString(){
-        return "Field Access(" + getLine() +", "+ getColumn() +"): "+expression.toString()+ "." + variable;
+        return "Field Access(" + getLine() +", "+ getColumn() +"): "+expression.toString()+ "." + name;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override

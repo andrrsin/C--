@@ -2,7 +2,7 @@ package ast.type;
 
 import semantic.Visitor;
 
-public class Void implements Type{
+public class Void extends AbstractType implements Type{
     private static Void instance;
     private Void(){
 

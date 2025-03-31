@@ -6,7 +6,7 @@ import semantic.Visitor;
 
 import java.util.List;
 
-public class IfElse extends AbstractLocatable implements Statement {
+public class IfElse extends AbstractStatement implements Statement {
     public Expression condition;
     public List<Statement> ifBody, elseBody;
     public IfElse(int line, int column, Expression condition, List<Statement> ifBody, List<Statement> elseBody){

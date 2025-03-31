@@ -29,6 +29,10 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
         return name;
     }
 
+    @Override
+    public Type getType() {
+        return type;
+    }
 
     public String toString(){
         String aux = "Function Definition (" + getLine() +", "+ getColumn() +")";

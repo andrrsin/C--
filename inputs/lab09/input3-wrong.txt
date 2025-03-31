@@ -9,7 +9,7 @@ void main() {
   write i && f; // * Error 1 (Can't compare with doubles)
   write a >= 3; // * Error 2 (Strcut can't compare itself)
   while (f)     // * Error 3 (Must be integer to compare)
-    if (f)      // * Error 4 (Same as line 10)
-      write !f;   // * Error 5 (No logical ops)
+    if (f)      // * Error 4 (Same as line 10) - No detectado
+      write !f;   // * Error 5 (No logical ops) - No detectado
 }
 

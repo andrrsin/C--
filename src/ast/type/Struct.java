@@ -1,12 +1,13 @@
 package ast.type;
 
 import ast.errorhandler.ErrorHandler;
+import ast.program.Locatable;
 import semantic.Visitor;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Struct implements Type{
+public class Struct extends AbstractType implements Type{
     public List<RecordField> fields;
 
     public Struct(List<RecordField> fields){
@@ -31,5 +32,14 @@ public class Struct implements Type{
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
         return v.visit(this,param);
+    }
+
+    @Override
+    public Type fieldAccess(String name, Locatable exp){
+        for(RecordField field:fields){
+            if(name.equals(field.getName()))
+                return field.type;
+        }
+        return new ErrorType(exp.getLine(), exp.getColumn(), "This field does not exist on the struct");
     }
 }

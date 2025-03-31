@@ -6,7 +6,7 @@ import semantic.Visitor;
 
 import java.util.List;
 
-public class While extends AbstractLocatable implements Statement {
+public class While extends AbstractStatement implements Statement {
     public Expression expression;
     public List<Statement> statements;
     public While(int line, int column, Expression expression, List<Statement> statements){

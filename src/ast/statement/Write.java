@@ -4,7 +4,7 @@ import ast.expression.Expression;
 import ast.program.AbstractLocatable;
 import semantic.Visitor;
 
-public class Write extends AbstractLocatable implements Statement {
+public class Write extends AbstractStatement implements Statement {
     public Expression expression;
     public Write(int line, int column, Expression expression){
         super(line,column);

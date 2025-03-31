@@ -4,6 +4,7 @@ import ast.program.AbstractLocatable;
 import semantic.Visitor;
 
 public class ArithmeticExpression extends AbstractExpression implements Expression {
+
     private String operator;
     public Expression left;
     public Expression right;

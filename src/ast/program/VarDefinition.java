@@ -20,6 +20,11 @@ public class VarDefinition extends AbstractLocatable implements Definition{
     }
 
     @Override
+    public Type getType() {
+        return type;
+    }
+
+    @Override
     public void setScope(int scope) {
         this.scope=scope;
     }

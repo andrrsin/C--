@@ -42,7 +42,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
      * (06) expression1.type = expression2.type.comparison(expression3.type)
      * (07) expression1.type = expression2.type.unaryMinus()
      * (08) expression1.type = type.cast(expression2.type)
-     * (09) expression1.type = expression2.type.fieldAccess(expression3.type)
+     * (09) expression1.type = expression2.type.fieldAccess(expression3.name)
      *
      * (10) expression1.type.mustBeAssignable(expression2.type)
      * (11) expression.type.mustBeReadable()
@@ -53,7 +53,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
      *      statement2*.stream().forEach(st -> st.returnType=type)
      *      statement3*.stream().forEach(st -> st.returnType=type)
      * (15) expression1.type.parenthesis(expression2*.stream().map(exp->exp.type).toList())
-     * (16) expression.type.return(statement.returnType)
+     * (16) expression.type.returns(statement.returnType)
      * (17) statement*.stream().forEach(st -> st.returnType=type)
      */
 
@@ -61,18 +61,24 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
     @Override
     public Void visit(CharLiteral expression, Void param) {
         expression.setLvalue(false);
+        //DUDA
+        expression.type = new Char();
         return null;
     }
 
     @Override
     public Void visit(IntLiteral expression, Void param) {
         expression.setLvalue(false);
+
+        expression.type = new Int();
         return null;
     }
 
     @Override
     public Void visit(RealLiteral expression, Void param) {
         expression.setLvalue(false);
+
+        expression.type = new Double();
         return null;
     }
 
@@ -82,6 +88,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.right.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.left.getType().comparison(expression.right.getType(),expression);
         return null;
     }
 
@@ -91,6 +98,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.right.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.left.getType().arithmetic(expression.right.getType(),expression);
         return null;
     }
 
@@ -100,7 +108,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.right.accept(this,param);
 
         expression.setLvalue(true);
-
+        expression.type = expression.left.getType().squareBrackets(expression.right.getType(),expression);
         return null;
     }
 
@@ -110,6 +118,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.expression.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.castType.cast(expression);
         return null;
     }
 
@@ -118,6 +127,8 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.expression.accept(this,param);
 
         expression.setLvalue(true);
+        expression.type = expression.expression.getType().fieldAccess(expression.getName(),expression);
+
         return null;
     }
 
@@ -127,8 +138,10 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.right.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.left.getType().logicalComparison(expression.right.getType(),expression);
         return null;
     }
+
 
     @Override
     public Void visit(Modulus expression, Void param) {
@@ -136,6 +149,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.right.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.left.getType().modulus(expression.right.getType(),expression);
         return null;
     }
 
@@ -144,6 +158,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.expression.accept(this,param);
 
         expression.setLvalue(false);
+        //DUDA
         return null;
     }
 
@@ -152,6 +167,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
         expression.expression.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.expression.getType().unaryMinus(expression);
         return null;
     }
 
@@ -159,6 +175,9 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
     public Void visit(Variable expression, Void param) {
 
         expression.setLvalue(true);
+
+        //DUDA
+        expression.type = expression.getDefinition().getType();
         return null;
     }
 
@@ -170,6 +189,10 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
             e2.accept(this,param);
 
         expression.setLvalue(false);
+        expression.type = expression.getVariable().getType()
+                          .parenthesis(expression.invocations.stream()
+                          .map(Expression::getType).toList(),expression);
+
         return null;
     }
 
@@ -183,7 +206,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
 
         if(!statement.left.getLvalue())
             new ErrorType(statement.left.getLine(),statement.left.getColumn(),"Lvalue required in assignment");
-
+        statement.left.getType().mustBeAssignable(statement.right.getType(),statement);
         return null;
     }
 
@@ -195,8 +218,57 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
 
         if(!statement.expression.getLvalue())
             new ErrorType(statement.expression.getLine(),statement.expression.getColumn(),"Lvalue required in read");
+        statement.expression.getType().mustBeReadable(statement);
         return null;
     }
+    @Override
+    public Void visit(Write statement, Void param) {
+        statement.expression.accept(this,param);
+
+        statement.expression.getType().mustBeWritable(statement);
+        return null;
+    }
+
+    @Override
+    public Void visit(While statement, Void param) {
+        statement.expression.accept(this,param);
+
+        statement.expression.getType().mustBeCondition(statement);
+        return null;
+    }
+
+    @Override
+    public Void visit(IfElse statement, Void param) {
+        statement.condition.accept(this,param);
+
+        statement.condition.getType().mustBeCondition(statement);
+        return null;
+    }
+
+    @Override
+    public Void visit(Return statement, Void param) {
+        statement.expression.accept(this,param);
+        statement.expression.getType().returns(statement.returnType,statement);
+        return null;
+    }
+
+    @Override
+    public Void visit(FunctionDefinition program, Void param) {
+        program.type.accept(this,param);
+
+        for(VarDefinition def:program.varDefinitions) {
+
+            def.accept(this, param);
+
+        }
+        for(Statement stmt:program.statements)
+            stmt.accept(this,param);
+        //statement*.stream().forEach(st -> st.returnType=type)
+        program.statements.forEach(st -> st.setReturnType(program.type));
+        return null;
+    }
+
+
 
 
 }
