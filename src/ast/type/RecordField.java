@@ -65,6 +65,10 @@ public class RecordField extends AbstractLocatable implements Type, Locatable {
     public Type cast(Locatable exp){
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
     }
+
+    public Type negation(Locatable exp){
+        return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
+    }
     public Type fieldAccess(String name, Locatable exp){
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
     }

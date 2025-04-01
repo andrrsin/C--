@@ -14,6 +14,7 @@ public interface Type extends ASTNode {
     public Type logicalComparison(Type type, Locatable expression);
     public Type comparison(Type type, Locatable expression);
     public Type unaryMinus(Locatable expression);
+    public Type negation(Locatable expression);
     public Type cast(Locatable expression);
     public Type fieldAccess(String name, Locatable expression);
     public Type mustBeAssignable(Type type, Locatable expression);

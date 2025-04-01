@@ -51,6 +51,9 @@ public class ErrorType extends AbstractLocatable implements Type, Locatable {
     public Type unaryMinus(Locatable exp){
         return null;
     }
+    public Type negation(Locatable exp){
+        return null;
+    }
     public Type cast(Locatable exp){
         return null;
     }

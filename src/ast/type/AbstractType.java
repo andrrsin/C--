@@ -60,4 +60,8 @@ public abstract class AbstractType implements Type{
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
     }
 
+    public Type negation(Locatable exp){
+        return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
+    }
+
 }

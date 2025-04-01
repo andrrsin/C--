@@ -59,6 +59,12 @@ public class Int extends AbstractType implements Type{
     }
 
     @Override
+    public Type negation(Locatable exp){
+        return new Int();
+    }
+
+
+    @Override
     public Type cast(Locatable exp){
         return new Int();
     }

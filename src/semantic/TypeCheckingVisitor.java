@@ -159,6 +159,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
 
         expression.setLvalue(false);
         //DUDA
+        expression.type = expression.expression.getType().negation(expression);
         return null;
     }
 
@@ -232,6 +233,8 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
     @Override
     public Void visit(While statement, Void param) {
         statement.expression.accept(this,param);
+        for(Statement stmt:statement.statements)
+            stmt.accept(this,param);
 
         statement.expression.getType().mustBeCondition(statement);
         return null;
@@ -240,6 +243,11 @@ public class TypeCheckingVisitor extends AbstractVisitor<Void,Void>{
     @Override
     public Void visit(IfElse statement, Void param) {
         statement.condition.accept(this,param);
+        for(Statement stmt:statement.ifBody)
+            stmt.accept(this,param);
+
+        for(Statement stmt:statement.elseBody)
+            stmt.accept(this,param);
 
         statement.condition.getType().mustBeCondition(statement);
         return null;
