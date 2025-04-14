@@ -36,4 +36,9 @@ public class Array extends AbstractType implements Type{
         else
             return new ErrorType(exp.getLine(), exp.getColumn(), "Array size must be specified with an integer");
     }
+
+    @Override
+    public int getNumberOfBytes() {
+        return type.getNumberOfBytes()*size;
+    }
 }

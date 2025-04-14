@@ -8,6 +8,7 @@ public class VarDefinition extends AbstractLocatable implements Definition{
     public Type type;
     //annotated AST
     private int scope;
+    private int offset;
 
     public VarDefinition(int line, int column, String name, Type type){
         super(line,column);
@@ -32,6 +33,14 @@ public class VarDefinition extends AbstractLocatable implements Definition{
     @Override
     public int getScope() {
         return scope;
+    }
+
+    public int getOffset() {
+        return offset;
+    }
+
+    public void setOffset(int offset) {
+        this.offset = offset;
     }
 
     public String toString(){

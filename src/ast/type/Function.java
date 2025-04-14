@@ -27,6 +27,10 @@ public class Function extends AbstractType implements Type{
     }
 
     @Override
+    public int getNumberOfBytes(){
+        return 0;
+    }
+    @Override
     public Type parenthesis(List<Type> types, Locatable exp){
         if(types.size()>varDefinitions.size())
             return new ErrorType(exp.getLine(),exp.getColumn(),"Too many parameters");

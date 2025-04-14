@@ -10,6 +10,7 @@ import java.util.List;
 public class Struct extends AbstractType implements Type{
     public List<RecordField> fields;
 
+
     public Struct(List<RecordField> fields){
         ArrayList<String> ids = new ArrayList<>();
         for(RecordField field:fields){
@@ -41,5 +42,13 @@ public class Struct extends AbstractType implements Type{
                 return field.type;
         }
         return new ErrorType(exp.getLine(), exp.getColumn(), "This field does not exist on the struct");
+    }
+
+    @Override
+    public int getNumberOfBytes() {
+        int aux = 0;
+        for(RecordField rf:fields)
+            aux+=rf.getNumberOfBytes();
+        return aux;
     }
 }

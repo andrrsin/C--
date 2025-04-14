@@ -6,6 +6,7 @@ import parser.*;
 import org.antlr.v4.runtime.*;
 import ast.program.Program;
 import semantic.IdentificationVisitor;
+import semantic.OffsetVisitor;
 import semantic.TypeCheckingVisitor;
 import semantic.Visitor;
 
@@ -27,8 +28,10 @@ public class Main {
 		Program ast = parser.program().ast;
 		TypeCheckingVisitor typeCheckvisitor = new TypeCheckingVisitor();
 		IdentificationVisitor identificationVisitor = new IdentificationVisitor();
+		OffsetVisitor offsetVisitor = new OffsetVisitor();
 		identificationVisitor.visit(ast,null);
 		typeCheckvisitor.visit(ast,null);
+		offsetVisitor.visit(ast,null);
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);
 		else {

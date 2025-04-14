@@ -16,6 +16,7 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
     public List<Statement> statements;
     //annotated AST
     private int scope;
+    private int offset;
 
     public FunctionDefinition(int line, int column, String name, List<VarDefinition> varDefinitions, List<Statement> statements, Function type){
         super(line,column);
@@ -32,6 +33,14 @@ public class FunctionDefinition extends AbstractLocatable implements Definition{
     @Override
     public Type getType() {
         return type;
+    }
+
+    public int getOffset() {
+        return offset;
+    }
+
+    public void setOffset(int offset) {
+        this.offset = offset;
     }
 
     public String toString(){

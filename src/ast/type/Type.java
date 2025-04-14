@@ -7,6 +7,8 @@ import ast.program.Locatable;
 import java.util.List;
 
 public interface Type extends ASTNode {
+    public int getNumberOfBytes();
+
     public Type arithmetic(Type type, Locatable expression);
     public Type squareBrackets(Type type, Locatable expression);
     public Type parenthesis(List<Type> types, Locatable expression);

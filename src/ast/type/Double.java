@@ -77,4 +77,9 @@ public class Double extends AbstractType implements Type{
     public boolean sameType(Type type){
         return type instanceof Double;
     }
+
+    @Override
+    public int getNumberOfBytes() {
+        return 4;
+    }
 }

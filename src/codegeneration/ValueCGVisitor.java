@@ -1,0 +1,157 @@
+package codegeneration;
+
+import ast.expression.*;
+import ast.expression.literal.CharLiteral;
+import ast.expression.literal.IntLiteral;
+import ast.expression.literal.RealLiteral;
+
+public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
+
+    /*
+     *  value[[IntLiteral: expression -> INT_CONSTANT]]()=
+     *      <pushi > INT_CONSTANT
+     */
+    @Override
+    public Void visit(IntLiteral expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[CharLiteral: expression -> CHAR_CONSTANT]]()=
+     *      <pushb > (int) CHAR_CONSTANT
+     */
+    @Override
+    public Void visit(CharLiteral expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[RealLiteral: expression -> REAL_CONSTANT]]()=
+     *      <pushf > REAL_CONSTANT
+     */
+    @Override
+    public Void visit(RealLiteral expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[Variable: expression -> ID]]()=
+     *      address[[expression]]
+     *      <load> expression.type.suffix()
+     */
+    @Override
+    public Void visit(Variable expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[ArithmeticExpression: expression1 -> expression2 expression3]]()=
+     *      value[[expression2]]
+     *      expression2.type.convertTo(expression1);
+     *      value[[expression3]]
+     *      expression3.type.convertTo(expression1);
+     *      switch(expression1.operator){
+     *          case("+"):
+     *              <add> expression1.type.suffix();
+     *              break;
+     *          case("-"):
+     *              <sub> expression1.type.suffix();
+     *              break;
+     *          case("*"):
+     *              <mul> expression1.type.suffix();
+     *              break;
+     *          case("/"):
+     *              <div> expression1.type.suffix();
+     *              break;
+     *      }
+     */
+    @Override
+    public Void visit(ArithmeticExpression expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[Modulus: expression1 -> expression2 expression3]]()=
+     *      value[[expression2]]
+     *      expression2.type.convertTo(expression1.type);
+     *      value[[expression3]]
+     *      expression3.type.convertTo(expression1.type);
+     *      <mod> expression1.type.suffix();
+     */
+    @Override
+    public Void visit(Modulus expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[LogicalComparison: expression1 -> expression2 expression3]]()=
+     *      value[[expression2]]
+	 *	    value[[expression3]]
+	 *	    switch(expression1.operator){
+     *          case("&&"):
+     *              <and>
+     *              break;
+     *          case("||"):
+     *               <or>
+     *               break;
+     *           default:
+     *              assert False:"Error while generating code";
+	 *     }
+     */
+    @Override
+    public Void visit(LogicalComparison expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[Cast: expression1 -> type expression2]]()=
+     *      value[[expression2]]
+     *      expression2.type.convertTo(type)
+     */
+    @Override
+    public Void visit(Cast expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[Negation: expression1 -> expression2]]()=
+     *      value[[expression2]]
+     *      <not>
+     */
+    @Override
+    public Void visit(Negation expression, Void param) {
+        return null;
+    }
+
+    /*
+     * value[[Comparison: expression1 -> expression2 expression3]]()=
+	 * Type superType = expression2.type.superType(expression1);
+	 * value[[expression2]]
+	 * expression2.type.convertTo(superType);
+	 * value[[expression3]]
+	 * expression3.type.convertTo(superType);
+	 * switch(expression1.operator){
+	 *      case ">":
+	 *          <gt> superType.suffix()
+	 *          break;
+	 * 	    case "<":
+	 *          <lt> superType.suffix()
+	 *          break;
+	 *      case ">=":
+	 *          <ge> superType.suffix()
+     *          break;
+     *      case "<=":
+     *          <le> superType.suffix()
+     *          break;
+     *      case "<=":
+     *          <le> superType.suffix()
+     *          break;
+     *      case "==":
+     *          <eq> superType.suffix()
+     *          break;
+     *      case "!=":
+     *          <ne> superType.suffix()
+     *          break;
+	 * }
+     */
+}

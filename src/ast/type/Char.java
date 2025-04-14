@@ -82,4 +82,9 @@ public class Char extends AbstractType implements Type{
     public boolean sameType(Type type){
         return type instanceof Char;
     }
+
+    @Override
+    public int getNumberOfBytes() {
+        return 1;
+    }
 }

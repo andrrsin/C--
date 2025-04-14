@@ -29,6 +29,7 @@ public class ErrorType extends AbstractLocatable implements Type, Locatable {
         return v.visit(this,param);
     }
 
+    public int getNumberOfBytes(){return 0;}
     public boolean sameType(Type type){return false;}
     public Type arithmetic(Type type, Locatable exp){
         return null;

@@ -11,11 +11,20 @@ public class RecordField extends AbstractLocatable implements Type, Locatable {
     public Type type;
     private String name;
     public Type returnType;
+    private int offset;
 
     public RecordField(int line, int column,Type type, String name){
         super(line,column);
         this.name=name;
         this.type=type;
+    }
+
+    public int getOffset() {
+        return offset;
+    }
+
+    public void setOffset(int offset) {
+        this.offset = offset;
     }
 
     public String getName(){
@@ -86,6 +95,11 @@ public class RecordField extends AbstractLocatable implements Type, Locatable {
     }
     public Type returns(Type type, Locatable exp){
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
+    }
+
+    @Override
+    public int getNumberOfBytes() {
+        return type.getNumberOfBytes();
     }
 
     @Override
