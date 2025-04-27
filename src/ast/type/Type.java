@@ -25,4 +25,6 @@ public interface Type extends ASTNode {
     public Type mustBeCondition(Locatable expression);
     public Type returns(Type type, Locatable expression);
     public boolean sameType(Type type);
+
+    public String suffix();
 }

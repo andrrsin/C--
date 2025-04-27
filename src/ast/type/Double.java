@@ -82,4 +82,8 @@ public class Double extends AbstractType implements Type{
     public int getNumberOfBytes() {
         return 4;
     }
+
+    public String suffix(){
+        return "f";
+    }
 }

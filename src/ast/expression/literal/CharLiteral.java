@@ -6,7 +6,7 @@ import ast.program.AbstractLocatable;
 import semantic.Visitor;
 
 public class CharLiteral extends AbstractExpression implements Expression {
-    private char value;
+    public char value;
     public CharLiteral(int line, int column, char value){
         super(line,column);
         this.value = value;

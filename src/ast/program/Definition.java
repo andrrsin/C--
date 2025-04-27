@@ -7,4 +7,6 @@ public interface Definition extends Locatable{
     public Type getType();
     void setScope(int scope);
     int getScope();
+    void setOffset(int offset);
+    int getOffset();
 }

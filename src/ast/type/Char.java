@@ -87,4 +87,8 @@ public class Char extends AbstractType implements Type{
     public int getNumberOfBytes() {
         return 1;
     }
+
+    public String suffix(){
+        return "b";
+    }
 }

@@ -6,13 +6,20 @@ import ast.expression.literal.IntLiteral;
 import ast.expression.literal.RealLiteral;
 
 public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
-
+    private AddressCGVisitor address;
+    private ExecuteCGVisitor execute;
+    public ValueCGVisitor(String arg) {
+        super(arg);
+        address = new AddressCGVisitor(arg);
+        execute = new ExecuteCGVisitor(arg);
+    }
     /*
      *  value[[IntLiteral: expression -> INT_CONSTANT]]()=
      *      <pushi > INT_CONSTANT
      */
     @Override
     public Void visit(IntLiteral expression, Void param) {
+        cg.push(expression.value);
         return null;
     }
 
@@ -22,6 +29,7 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
     @Override
     public Void visit(CharLiteral expression, Void param) {
+        cg.push(expression.value);
         return null;
     }
 
@@ -31,6 +39,7 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
     @Override
     public Void visit(RealLiteral expression, Void param) {
+        cg.push(expression.value);
         return null;
     }
 
@@ -41,6 +50,8 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
     @Override
     public Void visit(Variable expression, Void param) {
+        address.visit(expression,param);
+        cg.load(expression.type.suffix());
         return null;
     }
 
@@ -67,6 +78,11 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
     @Override
     public Void visit(ArithmeticExpression expression, Void param) {
+        expression.left.accept(this,param);
+        cg.convert(expression.left.getType(),expression.type);
+        expression.right.accept(this,param);
+        cg.convert(expression.right.getType(),expression.type);
+        cg.arithmetic(expression);
         return null;
     }
 

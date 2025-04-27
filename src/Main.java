@@ -1,4 +1,7 @@
 import ast.errorhandler.ErrorHandler;
+import codegeneration.AddressCGVisitor;
+import codegeneration.ExecuteCGVisitor;
+import codegeneration.ValueCGVisitor;
 import introspector.model.IntrospectorModel;
 import introspector.view.IntrospectorView;
 import parser.*;
@@ -35,6 +38,9 @@ public class Main {
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);
 		else {
+			ExecuteCGVisitor ecgv = new ExecuteCGVisitor(args[1]);
+
+			ecgv.visit(ast,null);
 			// * The AST is shown if no errors exist
 			IntrospectorModel model=new IntrospectorModel(
 					"Program", ast);

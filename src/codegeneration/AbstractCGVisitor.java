@@ -11,6 +11,10 @@ import ast.type.Void;
 import semantic.Visitor;
 
 public abstract class AbstractCGVisitor<TP,TR> implements Visitor<TP,TR> {
+    public CodeGenerator cg;
+    public AbstractCGVisitor(String outputfile){
+        cg = new CodeGenerator(outputfile);
+    }
     //-----------------Expression---------------
     @Override
     public TR visit(CharLiteral expression, TP param) {

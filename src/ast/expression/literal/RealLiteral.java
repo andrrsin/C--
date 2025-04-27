@@ -6,7 +6,7 @@ import ast.program.AbstractLocatable;
 import semantic.Visitor;
 
 public class RealLiteral extends AbstractExpression implements Expression {
-    private double value;
+    public double value;
     public RealLiteral(int line, int column, double value){
         super(line,column);
         this.value = value;
