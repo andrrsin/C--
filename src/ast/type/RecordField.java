@@ -106,4 +106,14 @@ public class RecordField extends AbstractLocatable implements Type, Locatable {
     public boolean sameType(Type type) {
         return false;
     }
+
+    @Override
+    public String suffix() {
+        return "";
+    }
+
+    @Override
+    public Type superType(Type type) {
+        return null;
+    }
 }

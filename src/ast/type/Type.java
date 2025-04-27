@@ -27,4 +27,5 @@ public interface Type extends ASTNode {
     public boolean sameType(Type type);
 
     public String suffix();
+    public Type superType(Type type);
 }

@@ -31,6 +31,17 @@ public class ErrorType extends AbstractLocatable implements Type, Locatable {
 
     public int getNumberOfBytes(){return 0;}
     public boolean sameType(Type type){return false;}
+
+    @Override
+    public String suffix() {
+        return "";
+    }
+
+    @Override
+    public Type superType(Type type) {
+        return null;
+    }
+
     public Type arithmetic(Type type, Locatable exp){
         return null;
     }

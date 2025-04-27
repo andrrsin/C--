@@ -21,6 +21,10 @@ public abstract class AbstractType implements Type{
         return "";
     }
 
+    public Type superType(Type type){
+        return null;
+    }
+
     public Type arithmetic(Type type, Locatable exp){
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
     }

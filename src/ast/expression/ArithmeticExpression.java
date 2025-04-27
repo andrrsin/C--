@@ -5,7 +5,7 @@ import semantic.Visitor;
 
 public class ArithmeticExpression extends AbstractExpression implements Expression {
 
-    private String operator;
+    public String operator;
     public Expression left;
     public Expression right;
     private ArithmeticExpression(int line, int column, String operator, Expression left, Expression right){

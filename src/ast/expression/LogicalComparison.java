@@ -4,7 +4,7 @@ import ast.program.AbstractLocatable;
 import semantic.Visitor;
 
 public class LogicalComparison extends AbstractExpression implements Expression {
-    private String operator;
+    public String operator;
     public Expression left;
     public Expression right;
     public LogicalComparison(int line, int column, String operator, Expression left, Expression right){

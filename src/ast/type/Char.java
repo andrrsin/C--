@@ -9,6 +9,7 @@ public class Char extends AbstractType implements Type{
 
     }
 
+    //usado en code generation
     public String toString(){
         String aux = "Char Type";
         return aux;
@@ -25,6 +26,13 @@ public class Char extends AbstractType implements Type{
             return new Int();
         else
             return new ErrorType(exp.getLine(), exp.getColumn(), "Arithmetic operation with char can only be applied with another char");
+    }
+
+    public Type superType(Type type){
+        if(type instanceof Double)
+            return type;
+        else
+            return new Int();
     }
 
     @Override

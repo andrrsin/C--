@@ -1,5 +1,6 @@
 import ast.errorhandler.ErrorHandler;
 import codegeneration.AddressCGVisitor;
+import codegeneration.CodeGenerator;
 import codegeneration.ExecuteCGVisitor;
 import codegeneration.ValueCGVisitor;
 import introspector.model.IntrospectorModel;
@@ -39,6 +40,17 @@ public class Main {
 			ErrorHandler.getInstance().showErrors(System.err);
 		else {
 			ExecuteCGVisitor ecgv = new ExecuteCGVisitor(args[1]);
+			ValueCGVisitor vcgv = new ValueCGVisitor(args[1]);
+			AddressCGVisitor acgv = new AddressCGVisitor(args[1]);
+
+			ecgv.setValue(vcgv);
+			ecgv.setAddress(acgv);
+
+			vcgv.setAddress(acgv);
+			vcgv.setExecute(ecgv);
+
+			acgv.setValue(vcgv);
+			acgv.setExecute(ecgv);
 
 			ecgv.visit(ast,null);
 			// * The AST is shown if no errors exist

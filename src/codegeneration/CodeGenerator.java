@@ -1,6 +1,13 @@
 package codegeneration;
 
-import ast.expression.Variable;
+import ast.expression.*;
+import ast.program.FunctionDefinition;
+import ast.program.Program;
+import ast.program.VarDefinition;
+import ast.statement.Assignement;
+import ast.statement.Read;
+import ast.statement.Write;
+import ast.type.Type;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -10,26 +17,35 @@ import java.io.IOException;
 public class CodeGenerator {
 
     private BufferedWriter outputFile;
+    private String location;
     public CodeGenerator(String output) {
         File file = new File(output);
         try {
 
             if(!file.createNewFile()){
+
                 FileWriter myWriter = new FileWriter(output);
                 myWriter.write("");
                 myWriter.close();
             }
+
             this.outputFile = new BufferedWriter(new FileWriter(output,true));
+            this.location=output;
         } catch (IOException e) {
+
             throw new RuntimeException("Output File could not be created correctly");
+
         }
     }
 
     private void appendCode(String code){
         try {
-            this.outputFile.write(code);
+            this.outputFile=new BufferedWriter(new FileWriter(location,true));
+            this.outputFile.append(code);
             this.outputFile.close();
+
         } catch (IOException e) {
+            e.printStackTrace();
             throw new RuntimeException("Error while writing the output file");
         }
     }
@@ -65,5 +81,144 @@ public class CodeGenerator {
         else
             code+= "pusha "+expression.getDefinition().getOffset()+"\n";
         appendCode(code);
+    }
+
+    public void convert(Type original, Type objective) {
+        if(!original.sameType(objective)){
+            if(original.toString().equals("Char Type") && objective.toString().equals("Double Type") ||
+            original.toString().equals("Double Type") && objective.toString().equals("Char Type")){
+                String code = original.suffix()+"2i\n";
+                code+="i2"+objective.suffix()+"\n";
+                appendCode(code);
+            }else{
+                String code = original.suffix()+"2"+objective.suffix()+"\n";
+                appendCode(code);
+        }
+        }
+    }
+
+    public void arithmetic(ArithmeticExpression expression) {
+        String code = "";
+        switch(expression.operator){
+            case("+"):
+                code+="add"+expression.type.suffix()+"\n";
+                break;
+            case("-"):
+                code+="sub"+expression.type.suffix()+"\n";
+                break;
+            case("*"):
+                code+="mul"+expression.type.suffix()+"\n";
+                break;
+            case("/"):
+                code+="div"+expression.type.suffix()+"\n";
+                break;
+        }
+        appendCode(code);
+    }
+
+    public void modulus(Modulus expression) {
+        String code = "mod"+expression.type.suffix()+"\n";
+        appendCode(code);
+    }
+
+    public void logicalComparison(LogicalComparison expression) {
+        String code = "";
+        switch(expression.operator){
+            case("&&"):
+                code+="and\n";
+                break;
+            case("||"):
+                code+="or\n";
+                break;
+         default:
+            assert false:"Error while generating code";
+	    }
+        appendCode(code);
+    }
+
+    public void negation() {
+        appendCode("not\n");
+    }
+
+    public void arithmeticComparison(ArithmeticComparison expression,Type superType) {
+        String code = "";
+
+        switch (expression.operator) {
+            case ">":
+                code += "gt" + superType.suffix() + "\n";
+                break;
+            case "<":
+                code += "lt" + superType.suffix() + "\n";
+                break;
+            case ">=":
+                code += "ge" + superType.suffix() + "\n";
+                break;
+            case "<=":
+                code += "le" + superType.suffix() + "\n";
+                break;
+            case "==":
+                code += "eq" + superType.suffix() + "\n";
+                break;
+            case "!=":
+                code += "ne" + superType.suffix() + "\n";
+                break;
+        }
+        appendCode(code);
+    }
+
+    public void read(Read statement) {
+        appendCode("in"+statement.expression.getType().suffix()+"\n");
+        //duda
+        appendCode("store"+statement.expression.getType().suffix()+"\n");
+    }
+
+    public void write(Write statement) {
+        appendCode("out"+statement.expression.getType().suffix()+"\n");
+    }
+
+    public void assignment(Assignement statement) {
+        appendCode("store"+statement.right.getType().suffix()+"\n");
+    }
+
+    public void program(Program program) {
+        appendCode("' * Global Variables:\n");
+        
+
+    }
+
+    /*
+     * execute[[VarDefintion: vardefinition -> type ID]]() =
+     *      <' * > type.offset
+     */
+    public void varDef(VarDefinition program) {
+        appendCode("' * "+program.type+" "+program.getName()+" (offset "+program.getOffset()+")\n");
+    }
+
+    /*
+     * execute[[FuncDefinition: funcdefinition -> type ID vardefinition* statements*]]() =
+     *      <' * Parameters:>
+     *      execute[[type]]()
+     *      <' * Local Variables:>
+     *      vardefinition*.ferEach(varDef -> execute[[varDef]]())
+     *      if(vardefinition*.size() > 0)
+     *	        <enter> -vardefinition*.get(vardefinition.size()-1).offset
+     */
+    public void params() {
+        appendCode("' * Parameters:\n");
+    }
+
+    public void localVariable() {
+        appendCode("' * Local Variables:\n");
+    }
+
+    public void fundef(FunctionDefinition program) {
+        if(program.varDefinitions.size()>0)
+            appendCode("enter "+-program.varDefinitions.getLast().getOffset()+"\n");
+    }
+
+    public void initMain() {
+        appendCode("' Invocation to the main function\n"+
+                "call main\n"+
+                "halt\n");
     }
 }

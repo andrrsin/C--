@@ -10,11 +10,18 @@ public class Double extends AbstractType implements Type{
 
     }
 
+    //Usado para code generation
     public String toString(){
         String aux = "Double Type";
         return aux;
     }
 
+    public Type superType(Type type){
+        if(type instanceof Double)
+            return type;
+        else
+            return this;
+    }
 
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {

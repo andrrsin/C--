@@ -52,7 +52,7 @@ public class OffsetVisitor extends AbstractVisitor<Void, Void> implements  Visit
 
         for(Definition def: funcDefinition.varDefinitions){
             numberOfBytes += def.getType().getNumberOfBytes();
-            def.setScope(-numberOfBytes);
+            def.setOffset(-numberOfBytes);
         }
         return null;
     }

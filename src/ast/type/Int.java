@@ -113,4 +113,11 @@ public class Int extends AbstractType implements Type{
     public boolean sameType(Type type){
         return type instanceof Int;
     }
+    public Type superType(Type type){
+        if(type instanceof Double)
+            return type;
+        else
+            return this;
+    }
+
 }

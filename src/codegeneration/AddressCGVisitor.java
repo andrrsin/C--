@@ -8,19 +8,25 @@ public class AddressCGVisitor extends AbstractCGVisitor<Void,Void>{
     private ValueCGVisitor value;
     public AddressCGVisitor(String arg) {
         super(arg);
-        execute = new ExecuteCGVisitor(arg);
-        value = new ValueCGVisitor(arg);
+    }
+
+    public void setExecute(ExecuteCGVisitor execute) {
+        this.execute = execute;
+    }
+
+    public void setValue(ValueCGVisitor value) {
+        this.value = value;
     }
 
     /*
-     * address[[Variable: expression -> ID]]()=
-     *      if(expression.scope!=0){
-     *          <push bp>
-                <pushi > + expression.definition.offset
-     *          <addi>
-     *      }else
-     *          <pusha > expression.definition.offset
-     */
+         * address[[Variable: expression -> ID]]()=
+         *      if(expression.scope!=0){
+         *          <push bp>
+                    <pushi > + expression.definition.offset
+         *          <addi>
+         *      }else
+         *          <pusha > expression.definition.offset
+         */
     @Override
     public Void visit(Variable expression, Void param) {
         cg.addressVar(expression);
