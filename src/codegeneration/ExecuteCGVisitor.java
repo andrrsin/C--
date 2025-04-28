@@ -4,9 +4,7 @@ import ast.program.Definition;
 import ast.program.FunctionDefinition;
 import ast.program.Program;
 import ast.program.VarDefinition;
-import ast.statement.Assignement;
-import ast.statement.Read;
-import ast.statement.Write;
+import ast.statement.*;
 import ast.type.Function;
 
 public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
@@ -97,7 +95,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
     @Override
     public Void visit(FunctionDefinition program, Void param) {
-        //TODO: Posible eliminacion
+        //TODO: Posible eliminacion/añadir a Program
         if(program.getName().equals("main")){
             cg.initMain();
         }
@@ -109,6 +107,52 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
         program.statements.forEach(st->st.accept(this,param));
         return null;
     }
+    /*
+     * execute[[IfElse: statement -> expression statement1* statement2*]]()=
+     *      value[[expression]]
+     *      <jz label1>
+     *      statement1*.forEach(stm->execute[[stm]])
+     *      <label1:>
+     *      statement2*.forEach(stm->execute[[stm]])
+     */
+    @Override
+    public Void visit(IfElse statement, Void param) {
+        statement.condition.accept(value,param);
+        cg.condition(1);
+        statement.ifBody.forEach(stm->stm.accept(this,param));
+        cg.createLabel(1);
+        statement.elseBody.forEach(stm->stm.accept(this,param));
+        return null;
+    }
+
+    /*
+     * execute[[While: while -> expression statement*]]()=
+     *      <label0:>
+     *      value[[expression]]
+     *      <jz label1>
+     *      statement*.forEach(stm->execute[[stm]])
+     *      <jmp label0>
+     *      <label1:>
+     */
+
+    @Override
+    public Void visit(While statement, Void param) {
+        cg.createLabel(0);
+        statement.expression.accept(value,param);
+        cg.condition(1);
+        statement.statements.forEach(stm->stm.accept(this,param));
+        cg.jump("label0");
+        cg.createLabel(1);
+        return null;
+    }
+    /*
+     * execute[[FuncInvocation: expression1 -> expression2 expression3*]]=
+     *      expression3*.forEach(exp->value[[exp]])
+     *      <call> expression2.name
+     *      if(!expresion2.definition.type.returnType instanceof Void)
+     *          <pop> expression2.definition.type.returntype.suffix()
+     */
+
 
 
 }

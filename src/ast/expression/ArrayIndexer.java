@@ -1,6 +1,10 @@
 package ast.expression;
 
 import ast.program.AbstractLocatable;
+import ast.program.Locatable;
+import ast.type.ErrorType;
+import ast.type.Int;
+import ast.type.Type;
 import semantic.Visitor;
 
 public class ArrayIndexer extends AbstractExpression implements Expression {
@@ -16,6 +20,8 @@ public class ArrayIndexer extends AbstractExpression implements Expression {
     public String toString(){
         return  "Array Indexer (" + getLine() +", "+ getColumn() +"): "+ left.toString() + "[" + right.toString()+"]";
     }
+
+
 
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {

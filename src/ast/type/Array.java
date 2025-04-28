@@ -38,6 +38,22 @@ public class Array extends AbstractType implements Type{
     }
 
     @Override
+    public Type mustBeAssignable(Type type, Locatable exp){
+        return this.type.mustBeAssignable(type,exp);
+
+    }
+
+    @Override
+    public Type mustBeWritable(Locatable exp){
+        return this.type.mustBeWritable(exp);
+    }
+
+    @Override
+    public Type mustBeReadable(Locatable exp){
+        return this.type.mustBeReadable(exp);
+    }
+
+    @Override
     public int getNumberOfBytes() {
         return type.getNumberOfBytes()*size;
     }

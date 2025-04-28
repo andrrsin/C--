@@ -7,6 +7,8 @@ import ast.program.VarDefinition;
 import ast.statement.Assignement;
 import ast.statement.Read;
 import ast.statement.Write;
+import ast.type.RecordField;
+import ast.type.Struct;
 import ast.type.Type;
 
 import java.io.BufferedWriter;
@@ -220,5 +222,57 @@ public class CodeGenerator {
         appendCode("' Invocation to the main function\n"+
                 "call main\n"+
                 "halt\n");
+    }
+
+    /*
+     * address[[ArrayIndexer: expression1 -> expression2 expression3]]=
+     *      address[[expression2]]
+     *      value[[expression3]]
+     *      <pushi > expression3.type.numofBytes
+     *      <muli>
+     *      <addi>
+     */
+    public void arrayIndex(ArrayIndexer expression) {
+        String code = "pushi "+expression.getType().getNumberOfBytes()+"\n";
+        code+="muli\naddi\n";
+        appendCode(code);
+
+    }
+    /*
+     * address[[FieldAccess:expression1 -> expression2 ID]]=
+     *      address[[expression2]]
+     *      <pushi > expression2.definition.type.getOffset()
+     *      <addi>
+     *      <pushi >
+     *      <addi>
+     */
+    public void fieldAccess(FieldAccess expression) {
+//        String code = "pushi "+ ((Variable) expression.expression).getDefinition().getOffset()+"\n";
+//        code+="addi\n";
+        String code = "pushi "+ ((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
+//        code += "pushi "+((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
+        code+="addi\n";
+        appendCode(code);
+    }
+
+    /*
+     * execute[[While: while -> expression statement*]]()=
+     *      <label0:>
+     *      value[[expression]]
+     *      <jz label1>
+     *      statement*.forEach(stm->execute[[stm]])
+     *      <jmp label0>
+     *      <label1:>
+     */
+    public void createLabel(int i) {
+        appendCode("label"+i+":\n");
+    }
+
+    public void condition(int i) {
+        appendCode("jz label"+i+":\n");
+    }
+
+    public void jump(String label) {
+        appendCode("jmp"+label+"\n");
     }
 }

@@ -51,4 +51,11 @@ public class Struct extends AbstractType implements Type{
             aux+=rf.getNumberOfBytes();
         return aux;
     }
+
+    public RecordField getRecordField(String name) {
+        for(RecordField rf:fields)
+            if(rf.getName().equals(name))
+                return rf;
+        return null;
+    }
 }

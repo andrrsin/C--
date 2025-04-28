@@ -199,4 +199,36 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
         cg.arithmeticComparison(expression,superType);
         return null;
     }
+
+
+    /*
+     * value[[FuncInvocation: expression1 -> expression2 expression3*]]=
+     *      expression3.forEach(exp->value[[exp]])
+     *      <call> exp2.name
+     */
+
+    /*
+     * value[[ArrayIndexer: expression1 -> expression2 expression3]]=
+     *      address[[expression1]]
+     *      <load> expression1.type.suffix()
+     */
+    @Override
+    public Void visit(ArrayIndexer expression, Void param) {
+        expression.accept(address,param);
+        cg.load(expression.getType().suffix());
+        return null;
+    }
+
+    /*
+     * value[[FieldAccess:expression1 -> expression2 ID]]=
+     *      address[[expression1]]
+     *      <load> expression2.type.suffix
+     */
+
+    @Override
+    public Void visit(FieldAccess expression, Void param) {
+        expression.accept(address,param);
+        cg.load(expression.expression.getType().suffix());
+        return null;
+    }
 }
