@@ -32,7 +32,7 @@ public class Array extends AbstractType implements Type{
     @Override
     public Type squareBrackets(Type type, Locatable exp){
         if(type instanceof Int)
-            return this;
+            return this.type;
         else
             return new ErrorType(exp.getLine(), exp.getColumn(), "Array size must be specified with an integer");
     }

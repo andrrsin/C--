@@ -85,13 +85,15 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
     }
 
     /*
-     * execute[[FuncDefinition: funcdefinition -> type ID vardefinition* statements*]]() =
+     * execute[[FuncDefinition: funcdefinition -> type ID vardefinition* statement*]]() =
+     *      ID.name<:>
      *      <' * Parameters:>
      *      execute[[type]]()
 	 *      <' * Local Variables:>
      *      vardefinition*.ferEach(varDef -> execute[[varDef]]())
      *      if(vardefinition*.size() > 0)
 	 *	        <enter> -vardefinition*.get(vardefinition.size()-1).offset
+	 *      statement*.forEach(st->execute[[st]])
      */
     @Override
     public Void visit(FunctionDefinition program, Void param) {
@@ -99,7 +101,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
         if(program.getName().equals("main")){
             cg.initMain();
         }
-        cg.params();
+
+        cg.initFuncDef(program);
         ((Function) program.type).varDefinitions.forEach(vd->vd.accept(this,param));
         cg.localVariable();
         program.varDefinitions.forEach(vd->vd.accept(this,param));
@@ -146,11 +149,17 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
         return null;
     }
     /*
-     * execute[[FuncInvocation: expression1 -> expression2 expression3*]]=
-     *      expression3*.forEach(exp->value[[exp]])
-     *      <call> expression2.name
-     *      if(!expresion2.definition.type.returnType instanceof Void)
-     *          <pop> expression2.definition.type.returntype.suffix()
+     * execute[[FuncInvocation: statement -> expression1 expression2*]]=
+     *      expression2*.forEach(exp->value[[exp]])
+     *      <call > expression1.name
+     *      if(!(expresion1.type.returnType instanceof Void))
+     *          <pop> expression1.type.returntype.suffix()
+     */
+
+    /*
+     * execute[[Return: statement -> exp]]()=
+     *      value[[exp]]
+     *      <ret >
      */
 
 

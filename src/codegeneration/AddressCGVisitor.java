@@ -39,7 +39,7 @@ public class AddressCGVisitor extends AbstractCGVisitor<Void,Void>{
      * address[[ArrayIndexer: expression1 -> expression2 expression3]]=
      *      address[[expression2]]
      *      value[[expression3]]
-     *      <pushi > expression3.type.offset
+     *      <pushi > expression1.type.numOfBytes
      *      <muli>
      *      <addi>
      */
@@ -54,8 +54,6 @@ public class AddressCGVisitor extends AbstractCGVisitor<Void,Void>{
      * address[[FieldAccess:expression1 -> expression2 ID]]=
      *      address[[expression2]]
      *      <pushi > expression2.definition.type.getOffset()
-     *      <addi>
-     *      <pushi >
      *      <addi>
      */
 

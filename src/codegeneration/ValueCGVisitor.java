@@ -228,7 +228,13 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
     @Override
     public Void visit(FieldAccess expression, Void param) {
         expression.accept(address,param);
-        cg.load(expression.expression.getType().suffix());
+        cg.load(expression.getType().suffix());
         return null;
     }
+
+    /*
+     * value[[FuncInvocation: expression1->expression1 expression3*]]=
+     *      expression3*.forEach(exp->value[[exp]])
+     *      <call > expression2.name
+     */
 }

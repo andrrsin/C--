@@ -205,7 +205,8 @@ public class CodeGenerator {
      *      if(vardefinition*.size() > 0)
      *	        <enter> -vardefinition*.get(vardefinition.size()-1).offset
      */
-    public void params() {
+    public void initFuncDef(FunctionDefinition def) {
+        appendCode(def.getName()+":\n");
         appendCode("' * Parameters:\n");
     }
 
@@ -228,7 +229,7 @@ public class CodeGenerator {
      * address[[ArrayIndexer: expression1 -> expression2 expression3]]=
      *      address[[expression2]]
      *      value[[expression3]]
-     *      <pushi > expression3.type.numofBytes
+     *      <pushi > expression1.type.numofBytes
      *      <muli>
      *      <addi>
      */
@@ -247,10 +248,8 @@ public class CodeGenerator {
      *      <addi>
      */
     public void fieldAccess(FieldAccess expression) {
-//        String code = "pushi "+ ((Variable) expression.expression).getDefinition().getOffset()+"\n";
-//        code+="addi\n";
+
         String code = "pushi "+ ((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
-//        code += "pushi "+((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
         code+="addi\n";
         appendCode(code);
     }

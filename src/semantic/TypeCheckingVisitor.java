@@ -61,7 +61,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
     @Override
     public Void visit(CharLiteral expression, Type returnType) {
         expression.setLvalue(false);
-        //DUDA
+
         expression.type = new Char();
         return null;
     }
@@ -158,7 +158,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
         expression.expression.accept(this,returnType);
 
         expression.setLvalue(false);
-        //DUDA
+
         expression.type = expression.expression.getType().negation(expression);
         return null;
     }
@@ -177,7 +177,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
 
         expression.setLvalue(true);
 
-        //DUDA
+        //TODO:Get nullability
         expression.type = expression.getDefinition().getType();
         return null;
     }

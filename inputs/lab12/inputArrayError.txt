@@ -1,0 +1,5 @@
+void main(){
+    double[2] v;
+    double a;
+    a=v[0];
+}
