@@ -1,4 +1,4 @@
-// Generated from C:/Users/UO282276/Documents/DLP Project/src/parser/Cmm.g4 by ANTLR 4.13.2
+// Generated from C:/Users/garab/IdeaProjects/C--/src/parser/Cmm.g4 by ANTLR 4.13.2
 package parser;
 
 

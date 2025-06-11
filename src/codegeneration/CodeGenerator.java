@@ -2,6 +2,7 @@ package codegeneration;
 
 import ast.expression.*;
 import ast.program.FunctionDefinition;
+import ast.program.Locatable;
 import ast.program.Program;
 import ast.program.VarDefinition;
 import ast.statement.Assignement;
@@ -273,5 +274,25 @@ public class CodeGenerator {
 
     public void jump(String label) {
         appendCode("jmp"+label+"\n");
+    }
+
+    public void returns(int bytesLocals, int bytesParams, int bytesReturn) {
+        appendCode("ret "+bytesLocals+", "+bytesParams+", "+bytesReturn+";\n");
+    }
+
+    public void line(Locatable locatable){
+        appendCode("# line: "+locatable.getLine());
+    }
+
+    public void comment(String comment){
+        appendCode(comment+"\n");
+    }
+
+    public void call(String name) {
+        appendCode("call "+name+"\n");
+    }
+
+    public void pop(String suffix) {
+        appendCode("pop"+suffix+"\n");
     }
 }

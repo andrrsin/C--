@@ -4,6 +4,8 @@ import ast.expression.*;
 import ast.expression.literal.CharLiteral;
 import ast.expression.literal.IntLiteral;
 import ast.expression.literal.RealLiteral;
+import ast.program.FuncInvocation;
+import ast.type.Function;
 import ast.type.Type;
 
 public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
@@ -237,4 +239,11 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      expression3*.forEach(exp->value[[exp]])
      *      <call > expression2.name
      */
+    @Override
+    public Void visit(FuncInvocation expression, Void param) {
+        expression.invocations.forEach(exp->exp.accept(this,null));
+        cg.call(expression.getVariable().getName());
+
+        return null;
+    }
 }

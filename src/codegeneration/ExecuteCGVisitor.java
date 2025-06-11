@@ -1,15 +1,14 @@
 package codegeneration;
 
-import ast.program.Definition;
-import ast.program.FunctionDefinition;
-import ast.program.Program;
-import ast.program.VarDefinition;
+import ast.program.*;
 import ast.statement.*;
 import ast.type.Function;
 
-public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
+public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.ExecuteDTO, Void>{
     private AddressCGVisitor address;
     private ValueCGVisitor value;
+    public record ExecuteDTO(int bytesLocals,int bytesParams,int bytesReturn){
+    }
     public ExecuteCGVisitor(String arg) {
         super(arg);
     }
@@ -28,8 +27,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      <in> expression.type.suffix();
      */
     @Override
-    public Void visit(Read statement, Void param) {
-        statement.expression.accept(address,param);
+    public Void visit(Read statement, ExecuteDTO param) {
+        statement.expression.accept(address,null);
         cg.read(statement);
         return null;
     }
@@ -40,8 +39,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      <out> expression.type.suffix();
      */
     @Override
-    public Void visit(Write statement, Void param) {
-        statement.expression.accept(value,param);
+    public Void visit(Write statement, ExecuteDTO param) {
+        statement.expression.accept(value,null);
         cg.write(statement);
         return null;
     }
@@ -54,9 +53,9 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
 
     @Override
-    public Void visit(Assignement statement, Void param) {
-        statement.left.accept(address,param);
-        statement.right.accept(value,param);
+    public Void visit(Assignement statement, ExecuteDTO param) {
+        statement.left.accept(address,null);
+        statement.right.accept(value,null);
         cg.assignment(statement);
         return null;
     }
@@ -68,7 +67,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      funcdefinition*.forEach(fd -> execute[[fd]]())
      */
     @Override
-    public Void visit(Program program, Void param) {
+    public Void visit(Program program, ExecuteDTO param) {
         cg.program(program);
         program.definitions.forEach(def->def.accept(this,param));
         return null;
@@ -79,7 +78,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
 	 */
 
     @Override
-    public Void visit(VarDefinition program, Void param) {
+    public Void visit(VarDefinition program, ExecuteDTO param) {
         cg.varDef(program);
         return null;
     }
@@ -91,12 +90,19 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      execute[[type]]()
 	 *      <' * Local Variables:>
      *      vardefinition*.ferEach(varDef -> execute[[varDef]]())
+     *      int bytesLocals = -vardefinition*.getLast().offset
      *      if(vardefinition*.size() > 0)
-	 *	        <enter> -vardefinition*.get(vardefinition.size()-1).offset
+	 *	        <enter> bytesLocals
+	 *      int bytesParams = type.parameters.stream().mapToInt(
+     *          param -> param.type.numberOfBytes() ).sum();
+     *      int bytesReturn=type.returnType.numberOfBytes();
 	 *      statement*.forEach(st->execute[[st]])
+	 *      if (type.returnType instanceof VoidType)
+     *          // no explicit return statement
+     *          ret bytesReturn , bytesLocals , bytesParams
      */
     @Override
-    public Void visit(FunctionDefinition program, Void param) {
+    public Void visit(FunctionDefinition program, ExecuteDTO param) {
         //TODO: Posible eliminacion/añadir a Program
         if(program.getName().equals("main")){
             cg.initMain();
@@ -106,8 +112,20 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
         ((Function) program.type).varDefinitions.forEach(vd->vd.accept(this,param));
         cg.localVariable();
         program.varDefinitions.forEach(vd->vd.accept(this,param));
+        int bytesLocals;
+
+        if(!program.varDefinitions.isEmpty())
+            bytesLocals=-(program.varDefinitions.getLast().getOffset());
+        else
+            bytesLocals = 0;
+
         cg.fundef(program);
-        program.statements.forEach(st->st.accept(this,param));
+        int bytesParams = ((Function) program.type).varDefinitions.stream().mapToInt(
+                parm -> parm.type.getNumberOfBytes()).sum();
+        int bytesReturn = ((Function) program.type).type.getNumberOfBytes();
+        program.statements.forEach(st->st.accept(this,new ExecuteDTO(bytesLocals,bytesParams,bytesReturn)));
+        if(((Function) program.type).type instanceof ast.type.Void)
+            cg.returns(bytesLocals,bytesParams,bytesReturn);
         return null;
     }
     /*
@@ -119,8 +137,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *      statement2*.forEach(stm->execute[[stm]])
      */
     @Override
-    public Void visit(IfElse statement, Void param) {
-        statement.condition.accept(value,param);
+    public Void visit(IfElse statement, ExecuteDTO param) {
+        statement.condition.accept(value,null);
         cg.condition(1);
         statement.ifBody.forEach(stm->stm.accept(this,param));
         cg.createLabel(1);
@@ -139,9 +157,9 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      */
 
     @Override
-    public Void visit(While statement, Void param) {
+    public Void visit(While statement, ExecuteDTO param) {
         cg.createLabel(0);
-        statement.expression.accept(value,param);
+        statement.expression.accept(value,null);
         cg.condition(1);
         statement.statements.forEach(stm->stm.accept(this,param));
         cg.jump("label0");
@@ -156,12 +174,24 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<Void,Void>{
      *          <pop> expression1.type.returntype.suffix()
      */
 
+    @Override
+    public Void visit(FuncInvocation statement, ExecuteDTO param) {
+        statement.invocations.forEach(exp->exp.accept(value,null));
+        cg.call(statement.getVariable().getName());
+        if(!(((Function) statement.getVariable().type).type instanceof ast.type.Void))
+            cg.pop(((Function) statement.getVariable().type).type.suffix());
+        return null;
+    }
     /*
      * execute[[Return: statement -> exp]]()=
      *      value[[exp]]
      *      <ret >
      */
 
-
-
+    @Override
+    public Void visit(Return statement, ExecuteDTO param) {
+        statement.expression.accept(value,null);
+        cg.returns(param.bytesLocals,param.bytesParams,param.bytesReturn);
+        return null;
+    }
 }

@@ -1,0 +1,7 @@
+double f(char c, double d) {
+	int[10] v;
+	int w;
+};
+void main() {
+
+}
