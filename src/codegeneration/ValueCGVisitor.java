@@ -203,11 +203,7 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void,Void>{
     }
 
 
-    /*
-     * value[[FuncInvocation: expression1 -> expression2 expression3*]]=
-     *      expression3.forEach(exp->value[[exp]])
-     *      <call> exp2.name
-     */
+
 
     /*
      * value[[ArrayIndexer: expression1 -> expression2 expression3]]=

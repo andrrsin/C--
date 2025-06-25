@@ -268,3 +268,4 @@ addi
 storei
 jmplabel0
 label1:
+ret 54, 0, 0;

@@ -181,7 +181,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
         expression.type = expression.getDefinition().getType();
         return null;
     }
-
+    //expression1.type = expression2.type.parenthesis(expression3*.stream().map(exp->exp.type).toList())
     @Override
     public Void visit(FuncInvocation expression, Type returnType) {
         expression.getVariable().accept(this,returnType);
@@ -191,8 +191,8 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
 
         expression.setLvalue(false);
         expression.type = expression.getVariable().getType()
-                          .parenthesis(expression.invocations.stream()
-                          .map(Expression::getType).toList(),expression);
+                         .parenthesis(expression.invocations.stream()
+                                 .map(Expression::getType).toList(),expression);
 
         return null;
     }
@@ -225,7 +225,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type,Void>{
     @Override
     public Void visit(Write statement, Type returnType) {
         statement.expression.accept(this,returnType);
-
+        //What happens when function invocations are called? My take was for the func invocation to pass the return type of itself
         statement.expression.getType().mustBeWritable(statement);
         return null;
     }

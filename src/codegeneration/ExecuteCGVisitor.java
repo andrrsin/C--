@@ -7,6 +7,7 @@ import ast.type.Function;
 public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.ExecuteDTO, Void>{
     private AddressCGVisitor address;
     private ValueCGVisitor value;
+    private int labelnum=0;
     public record ExecuteDTO(int bytesLocals,int bytesParams,int bytesReturn){
     }
     public ExecuteCGVisitor(String arg) {
@@ -28,6 +29,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
      */
     @Override
     public Void visit(Read statement, ExecuteDTO param) {
+
         statement.expression.accept(address,null);
         cg.read(statement);
         return null;
@@ -64,12 +66,18 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
      *  execute[[Program: program -> vardefinition* funcdefinition*]]() =
 	 *	    <' * Global Variables:>
      *      vardefinition*.forEach(vd -> execute[[vd]]())
+     *      <' Invocation to the main function>
+     *      <call main>
+     *      <halt>
      *      funcdefinition*.forEach(fd -> execute[[fd]]())
      */
     @Override
     public Void visit(Program program, ExecuteDTO param) {
         cg.program(program);
-        program.definitions.forEach(def->def.accept(this,param));
+        program.varDefinitions.forEach(def->def.accept(this,param));
+        cg.initMain();
+        program.funcDefinitions.forEach(def->{cg.line(def);def.accept(this,param);});
+
         return null;
     }
     /*
@@ -103,10 +111,6 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
      */
     @Override
     public Void visit(FunctionDefinition program, ExecuteDTO param) {
-        //TODO: Posible eliminacion/añadir a Program
-        if(program.getName().equals("main")){
-            cg.initMain();
-        }
 
         cg.initFuncDef(program);
         ((Function) program.type).varDefinitions.forEach(vd->vd.accept(this,param));
@@ -123,26 +127,33 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
         int bytesParams = ((Function) program.type).varDefinitions.stream().mapToInt(
                 parm -> parm.type.getNumberOfBytes()).sum();
         int bytesReturn = ((Function) program.type).type.getNumberOfBytes();
-        program.statements.forEach(st->st.accept(this,new ExecuteDTO(bytesLocals,bytesParams,bytesReturn)));
+        program.statements.forEach(st->{cg.line(st);st.accept(this,new ExecuteDTO(bytesLocals,bytesParams,bytesReturn));});
         if(((Function) program.type).type instanceof ast.type.Void)
-            cg.returns(bytesLocals,bytesParams,bytesReturn);
+            cg.returns(bytesReturn,bytesLocals,bytesParams);
         return null;
     }
     /*
      * execute[[IfElse: statement -> expression statement1* statement2*]]()=
      *      value[[expression]]
-     *      <jz label1>
+     *      <jz label0>
      *      statement1*.forEach(stm->execute[[stm]])
-     *      <label1:>
+     *      <jmp label1>
+     *      <label0:>
      *      statement2*.forEach(stm->execute[[stm]])
+     *      <label1:>
      */
     @Override
     public Void visit(IfElse statement, ExecuteDTO param) {
+        int label = labelnum;
+        labelnum+=2;
         statement.condition.accept(value,null);
-        cg.condition(1);
-        statement.ifBody.forEach(stm->stm.accept(this,param));
-        cg.createLabel(1);
-        statement.elseBody.forEach(stm->stm.accept(this,param));
+        cg.condition(label);
+        cg.body();
+        statement.ifBody.forEach(stm->{cg.line(stm);stm.accept(this,param);});
+        cg.jump(label+1);
+        cg.createLabel(label);
+        statement.elseBody.forEach(stm->{cg.line(stm);stm.accept(this,param);});
+        cg.createLabel(label+1);
         return null;
     }
 
@@ -158,12 +169,15 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
 
     @Override
     public Void visit(While statement, ExecuteDTO param) {
-        cg.createLabel(0);
+        int label = labelnum;
+        labelnum+=2;
+        cg.createLabel(label);
         statement.expression.accept(value,null);
-        cg.condition(1);
-        statement.statements.forEach(stm->stm.accept(this,param));
-        cg.jump("label0");
-        cg.createLabel(1);
+        cg.condition(label+1);
+        cg.body();
+        statement.statements.forEach(stm->{cg.line(stm);stm.accept(this,param);});
+        cg.jump(label);
+        cg.createLabel(label+1);
         return null;
     }
     /*
@@ -191,7 +205,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<ExecuteCGVisitor.Execute
     @Override
     public Void visit(Return statement, ExecuteDTO param) {
         statement.expression.accept(value,null);
-        cg.returns(param.bytesLocals,param.bytesParams,param.bytesReturn);
+        cg.returns(param.bytesReturn,param.bytesLocals,param.bytesParams);
         return null;
     }
 }

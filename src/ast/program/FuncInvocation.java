@@ -10,7 +10,7 @@ import semantic.Visitor;
 import java.util.List;
 
 public class FuncInvocation extends AbstractExpression implements Expression, Statement {
-    private Variable variable;
+    public Variable variable;
     public List<Expression> invocations;
 
     public FuncInvocation(int line,int column, Variable variable, List<Expression> invocations){

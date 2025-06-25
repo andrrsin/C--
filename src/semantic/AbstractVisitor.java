@@ -133,7 +133,9 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR>{
 
     @Override
     public TR visit(Program program, TP param) {
-        for(Definition def:program.definitions)
+        for(Definition def:program.varDefinitions)
+            def.accept(this,param);
+        for(Definition def:program.funcDefinitions)
             def.accept(this,param);
         return null;
     }

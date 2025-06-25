@@ -55,34 +55,34 @@ public class CodeGenerator {
 
 
     public void push(int value) {
-        String code = "pushi " + value+"\n";
+        String code = "\tpushi " + value+"\n";
         appendCode(code);
     }
 
     public void push(double value) {
-        String code = "pushf " + value+"\n";
+        String code = "\tpushf " + value+"\n";
         appendCode(code);
     }
 
     public void push(char value) {
-        String code = "pushb " + (int) value+"\n";
+        String code = "\tpushb " + (int) value+"\n";
         appendCode(code);
     }
 
     public void load(String suffix) {
-        String code = "load"+suffix+"\n";
+        String code = "\tload"+suffix+"\n";
         appendCode(code);
     }
 
     public void addressVar(Variable expression) {
         String code = "";
         if(expression.getDefinition().getScope()!=0){
-            code += "push bp\n";
-            code += "pushi "+expression.getDefinition().getOffset()+"\n";
-            code += "addi\n";
+            code += "\tpush bp\n";
+            code += "\tpushi "+expression.getDefinition().getOffset()+"\n";
+            code += "\taddi\n";
         }
         else
-            code+= "pusha "+expression.getDefinition().getOffset()+"\n";
+            code+= "\tpusha "+expression.getDefinition().getOffset()+"\n";
         appendCode(code);
     }
 
@@ -90,18 +90,18 @@ public class CodeGenerator {
         if(!original.sameType(objective)){
             if(original.toString().equals("Char Type") && objective.toString().equals("Double Type") ||
             original.toString().equals("Double Type") && objective.toString().equals("Char Type")){
-                String code = original.suffix()+"2i\n";
-                code+="i2"+objective.suffix()+"\n";
+                String code = "\t"+original.suffix()+"2i\n";
+                code+="\ti2"+objective.suffix()+"\n";
                 appendCode(code);
             }else{
-                String code = original.suffix()+"2"+objective.suffix()+"\n";
+                String code = "\t"+original.suffix()+"2"+objective.suffix()+"\n";
                 appendCode(code);
         }
         }
     }
 
     public void arithmetic(ArithmeticExpression expression) {
-        String code = "";
+        String code = "\t";
         switch(expression.operator){
             case("+"):
                 code+="add"+expression.type.suffix()+"\n";
@@ -120,12 +120,12 @@ public class CodeGenerator {
     }
 
     public void modulus(Modulus expression) {
-        String code = "mod"+expression.type.suffix()+"\n";
+        String code = "\tmod"+expression.type.suffix()+"\n";
         appendCode(code);
     }
 
     public void logicalComparison(LogicalComparison expression) {
-        String code = "";
+        String code = "\t";
         switch(expression.operator){
             case("&&"):
                 code+="and\n";
@@ -140,11 +140,11 @@ public class CodeGenerator {
     }
 
     public void negation() {
-        appendCode("not\n");
+        appendCode("\tnot\n");
     }
 
     public void arithmeticComparison(ArithmeticComparison expression,Type superType) {
-        String code = "";
+        String code = "\t";
 
         switch (expression.operator) {
             case ">":
@@ -170,20 +170,22 @@ public class CodeGenerator {
     }
 
     public void read(Read statement) {
-        appendCode("in"+statement.expression.getType().suffix()+"\n");
+        appendCode("\tin"+statement.expression.getType().suffix()+"\n");
         //duda
-        appendCode("store"+statement.expression.getType().suffix()+"\n");
+        appendCode("\tstore"+statement.expression.getType().suffix()+"\n");
     }
 
     public void write(Write statement) {
-        appendCode("out"+statement.expression.getType().suffix()+"\n");
+        appendCode("\tout"+statement.expression.getType().suffix()+"\n");
     }
 
     public void assignment(Assignement statement) {
-        appendCode("store"+statement.right.getType().suffix()+"\n");
+        appendCode("\tstore"+statement.right.getType().suffix()+"\n");
     }
 
     public void program(Program program) {
+        String[] file =program.file.split("/");
+        appendCode("#source\t\""+file[file.length-1]+"\"\n");
         appendCode("' * Global Variables:\n");
         
 
@@ -216,14 +218,16 @@ public class CodeGenerator {
     }
 
     public void fundef(FunctionDefinition program) {
-        if(program.varDefinitions.size()>0)
-            appendCode("enter "+-program.varDefinitions.getLast().getOffset()+"\n");
+        if(!program.varDefinitions.isEmpty())
+            appendCode("\tenter "+-program.varDefinitions.getLast().getOffset()+"\n");
+        else
+            appendCode("\tenter 0\n");
     }
 
     public void initMain() {
-        appendCode("' Invocation to the main function\n"+
-                "call main\n"+
-                "halt\n");
+        appendCode("\n' Invocation to the main function\n"+
+                "\tcall main\n"+
+                "\thalt\n\n\n");
     }
 
     /*
@@ -235,8 +239,8 @@ public class CodeGenerator {
      *      <addi>
      */
     public void arrayIndex(ArrayIndexer expression) {
-        String code = "pushi "+expression.getType().getNumberOfBytes()+"\n";
-        code+="muli\naddi\n";
+        String code = "\tpushi "+expression.getType().getNumberOfBytes()+"\n";
+        code+="\tmuli\n\taddi\n";
         appendCode(code);
 
     }
@@ -250,8 +254,9 @@ public class CodeGenerator {
      */
     public void fieldAccess(FieldAccess expression) {
 
-        String code = "pushi "+ ((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
-        code+="addi\n";
+        //String code = "\tpushi "+ ((Struct)((Variable) expression.expression).type).getRecordField(expression.getName()).getOffset()+"\n";
+        String code = "\tpushi "+ ((Struct) expression.expression.getType()).getRecordField(expression.getName()).getOffset()+"\n";
+        code+="\taddi\n";
         appendCode(code);
     }
 
@@ -269,30 +274,29 @@ public class CodeGenerator {
     }
 
     public void condition(int i) {
-        appendCode("jz label"+i+":\n");
+        appendCode("\tjz label"+i+"\n");
     }
 
-    public void jump(String label) {
-        appendCode("jmp"+label+"\n");
+    public void jump(int label) {
+        appendCode("\tjmp label"+label+"\n");
     }
 
-    public void returns(int bytesLocals, int bytesParams, int bytesReturn) {
-        appendCode("ret "+bytesLocals+", "+bytesParams+", "+bytesReturn+";\n");
+    public void returns(int bytesReturn,int bytesLocals,int bytesParams) {
+        appendCode("\tret "+bytesReturn+", "+bytesLocals+", "+bytesParams+"\n");
     }
-
+    public void body(){appendCode("' * Body of the statement\n");}
     public void line(Locatable locatable){
-        appendCode("# line: "+locatable.getLine());
-    }
-
-    public void comment(String comment){
-        appendCode(comment+"\n");
+        appendCode("#line\t"+locatable.getLine()+"\n");
     }
 
     public void call(String name) {
-        appendCode("call "+name+"\n");
+        appendCode("\tcall "+name+"\n");
     }
 
     public void pop(String suffix) {
-        appendCode("pop"+suffix+"\n");
+        appendCode("\tpop"+suffix+"\n");
     }
+
+
+
 }

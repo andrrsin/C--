@@ -43,6 +43,10 @@ public class Function extends AbstractType implements Type{
         return this;
         }
 
-
+    //What happens when function invocations are  for writing output? My take was for the func invocation to pass the return type of itself
+    @Override
+    public Type mustBeWritable(Locatable exp){
+        return this.type.mustBeWritable(exp);
+    }
 }
 

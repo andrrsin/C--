@@ -30,6 +30,7 @@ public class Main {
 		CommonTokenStream tokens = new CommonTokenStream(lexer); 
 		CmmParser parser = new CmmParser(tokens);
 		Program ast = parser.program().ast;
+		ast.file = args[0];
 		TypeCheckingVisitor typeCheckvisitor = new TypeCheckingVisitor();
 		IdentificationVisitor identificationVisitor = new IdentificationVisitor();
 		OffsetVisitor offsetVisitor = new OffsetVisitor();
