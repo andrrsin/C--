@@ -1,0 +1,9 @@
+' * Global Variables:
+' * Int Type i (offset 0)
+' * Int Type n (offset 2)
+' * Int Type j (offset 4)
+' * Char Type c (offset 6)
+' * Struct: [RecordField: Int Type = integerRecordField: Char Type = character] pair (offset 7)
+p:
+' * Parameters:
+' * Local Variables:

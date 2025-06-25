@@ -1,0 +1,9 @@
+' * Global Variables:
+f:
+' * Parameters:
+' * Char Type c (offset 8)
+' * Double Type d (offset 4)
+' * Local Variables:
+' * Array: Int Type[10] v (offset -20)
+' * Int Type w (offset -22)
+enter 22
