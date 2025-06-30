@@ -247,7 +247,7 @@ public class CodeGenerator {
     /*
      * address[[FieldAccess:expression1 -> expression2 ID]]=
      *      address[[expression2]]
-     *      <pushi > expression2.definition.type.getOffset()
+     *      <pushi > ((Struct) expression2.definition.type).getRecordfield(expression1.name).getOffset()
      *      <addi>
      *      <pushi >
      *      <addi>
