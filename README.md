@@ -1,5 +1,5 @@
-# C-- Lab03
- Programming Language Developed by me in the Course "Desarrollo de Lenguajes de la Programación" based on Java and C++
+# C-- language
+ Programming Language Developed by me in the Course "Desarrollo de Lenguajes de la Programación" based on Java and C++. This project is a compiler from C-- to MAPL. The code must be run in a MAPL simulator
 ## Code example
 ```clike
 // * Global variables
