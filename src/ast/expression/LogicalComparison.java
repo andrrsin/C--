@@ -1,0 +1,25 @@
+package ast.expression;
+
+import ast.program.AbstractLocatable;
+import semantic.Visitor;
+
+public class LogicalComparison extends AbstractExpression implements Expression {
+    public String operator;
+    public Expression left;
+    public Expression right;
+    public LogicalComparison(int line, int column, String operator, Expression left, Expression right){
+        super(line,column);
+        this.operator = operator;
+        this.left = left;
+        this.right=right;
+    }
+
+    public String toString(){
+        return "Logical Comparison(" + getLine() +", "+ getColumn() +"): "+ left.toString() + " " + operator + " " + right.toString();
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> v, TP param) {
+        return v.visit(this,param);
+    }
+}

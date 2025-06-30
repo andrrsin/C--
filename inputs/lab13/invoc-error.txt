@@ -1,0 +1,17 @@
+struct {
+	int integer;
+	char character;
+} pair;
+
+int f(double r, int e) {
+    return 0;
+}
+
+
+void main(){
+int i;
+i=0;
+pair.character = '0';
+write f((double)i,(int)(pair.character));
+//f((double)i,(int)(pair.character));
+}

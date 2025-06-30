@@ -1,0 +1,12 @@
+int integer;
+char character;
+double real;
+
+void main() {
+  read integer; 
+  character=8.5; // * Error 1 (Assignement)
+  3=integer; // * Error 2 (Lvalue) Done
+  read integer+2; // * Error 3 (Lvalue) Done
+  integer = character + 'a';
+}
+

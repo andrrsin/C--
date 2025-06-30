@@ -1,0 +1,7 @@
+void main(){
+struct {
+int day;
+} date;
+int a;
+a=date.day;
+}

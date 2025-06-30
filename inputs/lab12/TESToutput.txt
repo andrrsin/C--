@@ -1,0 +1,22 @@
+' * Global Variables:
+' Invocation to the main function
+call main
+halt
+main:
+' * Parameters:
+' * Local Variables:
+' * Array: Double Type[2] v (offset -8)
+' * Double Type a (offset -12)
+enter 12
+push bp
+pushi -12
+addi
+push bp
+pushi -8
+addi
+pushi 0
+pushi 4
+muli
+addi
+loadf
+storef

@@ -1,0 +1,40 @@
+' * Global Variables:
+' * Struct: [RecordField: Int Type = integerRecordField: Char Type = character] pair (offset 0)
+f:
+' * Parameters:
+' * Double Type r (offset 6)
+' * Int Type e (offset 4)
+' * Local Variables:
+pushi 0
+ret 0, 6, 2;
+' Invocation to the main function
+call main
+halt
+main:
+' * Parameters:
+' * Local Variables:
+' * Int Type i (offset -2)
+enter 2
+push bp
+pushi -2
+addi
+pushi 0
+storei
+pusha 0
+pushi 2
+addi
+pushb 48
+storeb
+push bp
+pushi -2
+addi
+loadi
+i2f
+pusha 0
+pushi 2
+addi
+loadb
+b2i
+call f
+out
+ret 2, 0, 0;

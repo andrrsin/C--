@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Lab13 - input DEBUG" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="DEBUGMain" />
+    <module name="DLP Project" />
+    <option name="PROGRAM_PARAMETERS" value="inputs/lab13/input.txt inputs/lab13/MYoutput.txt" />
+    <option name="VM_PARAMETERS" value="-ea" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
