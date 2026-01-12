@@ -96,10 +96,9 @@ public class RecordField extends AbstractLocatable implements Type, Locatable {
     public Type returns(Type type, Locatable exp){
         return new ErrorType(exp.getLine(), exp.getColumn(),"This is not a valid type for the operation");
     }
-
     @Override
     public int getNumberOfBytes() {
-        return type.getNumberOfBytes();
+        return 0;
     }
 
     @Override

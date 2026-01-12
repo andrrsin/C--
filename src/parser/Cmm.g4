@@ -98,9 +98,10 @@ funcInvocation returns [FuncInvocation ast]:
 arguments returns [List<Expression> ast = new ArrayList<>()]:
         e1=expression {$ast.add($e1.ast);}  ( ',' e2=expression {$ast.add($e2.ast);})*
       ;
-REAL_CONSTANT: [0-9]+ '.' [0-9]* ([eE] [-+]? [0-9]+)?
-             | [0-9]* '.' [0-9]+ ([eE] [-+]? [0-9]+)?
-             | [0-9]+ [eE] [-+]? [0-9]+
+// Careful with the 0s
+REAL_CONSTANT: [1-9][0-9]* '.' [0-9]* ([eE] [-+]? [0-9]+)?
+             | ([1-9][0-9]*)? '.' [0-9]+ ([eE] [-+]? [0-9]+)?
+             | [1-9][0-9]* [eE] [-+]? [0-9]+
              ;
 
 INT_CONSTANT: '0'

@@ -85,8 +85,8 @@ public class OffsetVisitor extends AbstractVisitor<Void, Void> implements  Visit
 
     @Override
     public Void visit(Struct struct, Void param) {
-        for(RecordField rf:struct.fields)
-            rf.accept(this,param);
+//        for(RecordField rf:struct.fields)
+//            rf.accept(this,param);
         int numberOfBytes = 0;
         for(RecordField rf:struct.fields){
         rf.setOffset(numberOfBytes);
